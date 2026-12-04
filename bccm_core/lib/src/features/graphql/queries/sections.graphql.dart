@@ -561,10 +561,12 @@ extension ClientExtension$Query$FetchMoreItemsForItemSection
   query$FetchMoreItemsForItemSection(
     Options$Query$FetchMoreItemsForItemSection options,
   ) async => await this.query(options);
+
   graphql.ObservableQuery<Query$FetchMoreItemsForItemSection>
   watchQuery$FetchMoreItemsForItemSection(
     WatchOptions$Query$FetchMoreItemsForItemSection options,
   ) => this.watchQuery(options);
+
   void writeQuery$FetchMoreItemsForItemSection({
     required Query$FetchMoreItemsForItemSection data,
     required Variables$Query$FetchMoreItemsForItemSection variables,
@@ -579,6 +581,7 @@ extension ClientExtension$Query$FetchMoreItemsForItemSection
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Query$FetchMoreItemsForItemSection? readQuery$FetchMoreItemsForItemSection({
     required Variables$Query$FetchMoreItemsForItemSection variables,
     bool optimistic = true,
@@ -709,6 +712,21 @@ class Query$FetchMoreItemsForItemSection$section implements Fragment$Section {
           json,
         );
 
+      case "LiveSection":
+        return Query$FetchMoreItemsForItemSection$section$$LiveSection.fromJson(
+          json,
+        );
+
+      case "ActionsSection":
+        return Query$FetchMoreItemsForItemSection$section$$ActionsSection.fromJson(
+          json,
+        );
+
+      case "CalendarEntriesSection":
+        return Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection.fromJson(
+          json,
+        );
+
       default:
         final l$id = json['id'];
         final l$title = json['title'];
@@ -793,6 +811,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
   >
   get copyWith =>
       CopyWith$Query$FetchMoreItemsForItemSection$section(this, (i) => i);
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$PosterSection,
@@ -856,6 +875,18 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
       Query$FetchMoreItemsForItemSection$section$$AchievementSection,
     )
     achievementSection,
+    required _T Function(
+      Query$FetchMoreItemsForItemSection$section$$LiveSection,
+    )
+    liveSection,
+    required _T Function(
+      Query$FetchMoreItemsForItemSection$section$$ActionsSection,
+    )
+    actionsSection,
+    required _T Function(
+      Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection,
+    )
+    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -942,6 +973,22 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
               as Query$FetchMoreItemsForItemSection$section$$AchievementSection,
         );
 
+      case "LiveSection":
+        return liveSection(
+          this as Query$FetchMoreItemsForItemSection$section$$LiveSection,
+        );
+
+      case "ActionsSection":
+        return actionsSection(
+          this as Query$FetchMoreItemsForItemSection$section$$ActionsSection,
+        );
+
+      case "CalendarEntriesSection":
+        return calendarEntriesSection(
+          this
+              as Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection,
+        );
+
       default:
         return orElse();
     }
@@ -980,6 +1027,14 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
     pageDetailsSection,
     _T Function(Query$FetchMoreItemsForItemSection$section$$AchievementSection)?
     achievementSection,
+    _T Function(Query$FetchMoreItemsForItemSection$section$$LiveSection)?
+    liveSection,
+    _T Function(Query$FetchMoreItemsForItemSection$section$$ActionsSection)?
+    actionsSection,
+    _T Function(
+      Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection,
+    )?
+    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -1126,6 +1181,34 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
           return achievementSection(
             this
                 as Query$FetchMoreItemsForItemSection$section$$AchievementSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "LiveSection":
+        if (liveSection != null) {
+          return liveSection(
+            this as Query$FetchMoreItemsForItemSection$section$$LiveSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "ActionsSection":
+        if (actionsSection != null) {
+          return actionsSection(
+            this as Query$FetchMoreItemsForItemSection$section$$ActionsSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "CalendarEntriesSection":
+        if (calendarEntriesSection != null) {
+          return calendarEntriesSection(
+            this
+                as Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection,
           );
         } else {
           return orElse();
@@ -2585,6 +2668,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$PosterSec
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode,
@@ -6137,6 +6221,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$PosterSec
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Playlist$items$items$$Episode,
@@ -8773,6 +8858,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$FeaturedS
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode,
@@ -13259,6 +13345,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$DefaultSe
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode,
@@ -17766,6 +17853,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$CardSecti
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode,
@@ -22417,6 +22505,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ListSecti
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode,
@@ -26947,6 +27036,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$CardListS
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode,
@@ -31660,6 +31750,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$DefaultGr
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode,
@@ -36168,6 +36259,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$PosterGri
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode,
@@ -40673,6 +40765,7 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$IconGridS
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode,
@@ -48747,6 +48840,540 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$AchievementS
   }) => _res;
 }
 
+class Query$FetchMoreItemsForItemSection$section$$LiveSection
+    implements
+        Fragment$Section$$LiveSection,
+        Query$FetchMoreItemsForItemSection$section {
+  Query$FetchMoreItemsForItemSection$section$$LiveSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'LiveSection',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$LiveSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$LiveSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FetchMoreItemsForItemSection$section$$LiveSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$LiveSection
+    on Query$FetchMoreItemsForItemSection$section$$LiveSection {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection<
+    Query$FetchMoreItemsForItemSection$section$$LiveSection
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection(
+    Query$FetchMoreItemsForItemSection$section$$LiveSection instance,
+    TRes Function(Query$FetchMoreItemsForItemSection$section$$LiveSection) then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$LiveSection;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$LiveSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$LiveSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection<TRes> {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$LiveSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$LiveSection _instance;
+
+  final TRes Function(Query$FetchMoreItemsForItemSection$section$$LiveSection)
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$LiveSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$LiveSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$LiveSection<TRes> {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$LiveSection(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ActionsSection
+    implements
+        Fragment$Section$$ActionsSection,
+        Query$FetchMoreItemsForItemSection$section {
+  Query$FetchMoreItemsForItemSection$section$$ActionsSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'ActionsSection',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ActionsSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ActionsSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FetchMoreItemsForItemSection$section$$ActionsSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ActionsSection
+    on Query$FetchMoreItemsForItemSection$section$$ActionsSection {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection<
+    Query$FetchMoreItemsForItemSection$section$$ActionsSection
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection(
+    Query$FetchMoreItemsForItemSection$section$$ActionsSection instance,
+    TRes Function(Query$FetchMoreItemsForItemSection$section$$ActionsSection)
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ActionsSection;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ActionsSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ActionsSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ActionsSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ActionsSection _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ActionsSection,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ActionsSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ActionsSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ActionsSection<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ActionsSection(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection
+    implements
+        Fragment$Section$$CalendarEntriesSection,
+        Query$FetchMoreItemsForItemSection$section {
+  Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'CalendarEntriesSection',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection
+    on Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection<
+    Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection(
+    Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CalendarEntriesSection(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
 class Variables$Query$GetSection {
   factory Variables$Query$GetSection({
     required String id,
@@ -49224,9 +49851,11 @@ extension ClientExtension$Query$GetSection on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetSection>> query$GetSection(
     Options$Query$GetSection options,
   ) async => await this.query(options);
+
   graphql.ObservableQuery<Query$GetSection> watchQuery$GetSection(
     WatchOptions$Query$GetSection options,
   ) => this.watchQuery(options);
+
   void writeQuery$GetSection({
     required Query$GetSection data,
     required Variables$Query$GetSection variables,
@@ -49239,6 +49868,7 @@ extension ClientExtension$Query$GetSection on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Query$GetSection? readQuery$GetSection({
     required Variables$Query$GetSection variables,
     bool optimistic = true,
@@ -49327,6 +49957,15 @@ class Query$GetSection$section implements Fragment$Section {
       case "AchievementSection":
         return Query$GetSection$section$$AchievementSection.fromJson(json);
 
+      case "LiveSection":
+        return Query$GetSection$section$$LiveSection.fromJson(json);
+
+      case "ActionsSection":
+        return Query$GetSection$section$$ActionsSection.fromJson(json);
+
+      case "CalendarEntriesSection":
+        return Query$GetSection$section$$CalendarEntriesSection.fromJson(json);
+
       default:
         final l$id = json['id'];
         final l$title = json['title'];
@@ -49408,6 +50047,7 @@ extension UtilityExtension$Query$GetSection$section
     on Query$GetSection$section {
   CopyWith$Query$GetSection$section<Query$GetSection$section> get copyWith =>
       CopyWith$Query$GetSection$section(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Query$GetSection$section$$PosterSection) posterSection,
     required _T Function(Query$GetSection$section$$FeaturedSection)
@@ -49434,6 +50074,11 @@ extension UtilityExtension$Query$GetSection$section
     pageDetailsSection,
     required _T Function(Query$GetSection$section$$AchievementSection)
     achievementSection,
+    required _T Function(Query$GetSection$section$$LiveSection) liveSection,
+    required _T Function(Query$GetSection$section$$ActionsSection)
+    actionsSection,
+    required _T Function(Query$GetSection$section$$CalendarEntriesSection)
+    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -49499,6 +50144,17 @@ extension UtilityExtension$Query$GetSection$section
           this as Query$GetSection$section$$AchievementSection,
         );
 
+      case "LiveSection":
+        return liveSection(this as Query$GetSection$section$$LiveSection);
+
+      case "ActionsSection":
+        return actionsSection(this as Query$GetSection$section$$ActionsSection);
+
+      case "CalendarEntriesSection":
+        return calendarEntriesSection(
+          this as Query$GetSection$section$$CalendarEntriesSection,
+        );
+
       default:
         return orElse();
     }
@@ -49524,6 +50180,10 @@ extension UtilityExtension$Query$GetSection$section
     pageDetailsSection,
     _T Function(Query$GetSection$section$$AchievementSection)?
     achievementSection,
+    _T Function(Query$GetSection$section$$LiveSection)? liveSection,
+    _T Function(Query$GetSection$section$$ActionsSection)? actionsSection,
+    _T Function(Query$GetSection$section$$CalendarEntriesSection)?
+    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -49652,6 +50312,31 @@ extension UtilityExtension$Query$GetSection$section
         if (achievementSection != null) {
           return achievementSection(
             this as Query$GetSection$section$$AchievementSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "LiveSection":
+        if (liveSection != null) {
+          return liveSection(this as Query$GetSection$section$$LiveSection);
+        } else {
+          return orElse();
+        }
+
+      case "ActionsSection":
+        if (actionsSection != null) {
+          return actionsSection(
+            this as Query$GetSection$section$$ActionsSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "CalendarEntriesSection":
+        if (calendarEntriesSection != null) {
+          return calendarEntriesSection(
+            this as Query$GetSection$section$$CalendarEntriesSection,
           );
         } else {
           return orElse();
@@ -50948,6 +51633,7 @@ extension UtilityExtension$Query$GetSection$section$$PosterSection$items$items$i
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$PosterSection$items$items$item$$Episode,
@@ -54453,6 +55139,7 @@ extension UtilityExtension$Query$GetSection$section$$PosterSection$items$items$i
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$PosterSection$items$items$item$$Playlist$items$items$$Episode,
@@ -56930,6 +57617,7 @@ extension UtilityExtension$Query$GetSection$section$$FeaturedSection$items$items
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$FeaturedSection$items$items$item$$Episode,
@@ -61222,6 +61910,7 @@ extension UtilityExtension$Query$GetSection$section$$DefaultSection$items$items$
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$DefaultSection$items$items$item$$Episode,
@@ -65535,6 +66224,7 @@ extension UtilityExtension$Query$GetSection$section$$CardSection$items$items$ite
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$CardSection$items$items$item$$Episode,
@@ -69952,6 +70642,7 @@ extension UtilityExtension$Query$GetSection$section$$ListSection$items$items$ite
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$ListSection$items$items$item$$Episode,
@@ -74248,6 +74939,7 @@ extension UtilityExtension$Query$GetSection$section$$CardListSection$items$items
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$CardListSection$items$items$item$$Episode,
@@ -78798,6 +79490,7 @@ extension UtilityExtension$Query$GetSection$section$$DefaultGridSection$items$it
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode,
@@ -83144,6 +83837,7 @@ extension UtilityExtension$Query$GetSection$section$$PosterGridSection$items$ite
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$PosterGridSection$items$items$item$$Episode,
@@ -87463,6 +88157,7 @@ extension UtilityExtension$Query$GetSection$section$$IconGridSection$items$items
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Query$GetSection$section$$IconGridSection$items$items$item$$Episode,
@@ -95000,4 +95695,472 @@ class _CopyWithStubImpl$Query$GetSection$section$$AchievementSection<TRes>
     String? title,
     String? description,
   }) => _res;
+}
+
+class Query$GetSection$section$$LiveSection
+    implements Fragment$Section$$LiveSection, Query$GetSection$section {
+  Query$GetSection$section$$LiveSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'LiveSection',
+  });
+
+  factory Query$GetSection$section$$LiveSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$LiveSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$LiveSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$LiveSection
+    on Query$GetSection$section$$LiveSection {
+  CopyWith$Query$GetSection$section$$LiveSection<
+    Query$GetSection$section$$LiveSection
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$LiveSection(this, (i) => i);
+}
+
+abstract class CopyWith$Query$GetSection$section$$LiveSection<TRes> {
+  factory CopyWith$Query$GetSection$section$$LiveSection(
+    Query$GetSection$section$$LiveSection instance,
+    TRes Function(Query$GetSection$section$$LiveSection) then,
+  ) = _CopyWithImpl$Query$GetSection$section$$LiveSection;
+
+  factory CopyWith$Query$GetSection$section$$LiveSection.stub(TRes res) =
+      _CopyWithStubImpl$Query$GetSection$section$$LiveSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$GetSection$section$$LiveSection<TRes>
+    implements CopyWith$Query$GetSection$section$$LiveSection<TRes> {
+  _CopyWithImpl$Query$GetSection$section$$LiveSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$LiveSection _instance;
+
+  final TRes Function(Query$GetSection$section$$LiveSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$LiveSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$LiveSection<TRes>
+    implements CopyWith$Query$GetSection$section$$LiveSection<TRes> {
+  _CopyWithStubImpl$Query$GetSection$section$$LiveSection(this._res);
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
+class Query$GetSection$section$$ActionsSection
+    implements Fragment$Section$$ActionsSection, Query$GetSection$section {
+  Query$GetSection$section$$ActionsSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'ActionsSection',
+  });
+
+  factory Query$GetSection$section$$ActionsSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ActionsSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$ActionsSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ActionsSection
+    on Query$GetSection$section$$ActionsSection {
+  CopyWith$Query$GetSection$section$$ActionsSection<
+    Query$GetSection$section$$ActionsSection
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ActionsSection(this, (i) => i);
+}
+
+abstract class CopyWith$Query$GetSection$section$$ActionsSection<TRes> {
+  factory CopyWith$Query$GetSection$section$$ActionsSection(
+    Query$GetSection$section$$ActionsSection instance,
+    TRes Function(Query$GetSection$section$$ActionsSection) then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ActionsSection;
+
+  factory CopyWith$Query$GetSection$section$$ActionsSection.stub(TRes res) =
+      _CopyWithStubImpl$Query$GetSection$section$$ActionsSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ActionsSection<TRes>
+    implements CopyWith$Query$GetSection$section$$ActionsSection<TRes> {
+  _CopyWithImpl$Query$GetSection$section$$ActionsSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ActionsSection _instance;
+
+  final TRes Function(Query$GetSection$section$$ActionsSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ActionsSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ActionsSection<TRes>
+    implements CopyWith$Query$GetSection$section$$ActionsSection<TRes> {
+  _CopyWithStubImpl$Query$GetSection$section$$ActionsSection(this._res);
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
+class Query$GetSection$section$$CalendarEntriesSection
+    implements
+        Fragment$Section$$CalendarEntriesSection,
+        Query$GetSection$section {
+  Query$GetSection$section$$CalendarEntriesSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'CalendarEntriesSection',
+  });
+
+  factory Query$GetSection$section$$CalendarEntriesSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$CalendarEntriesSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$CalendarEntriesSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$CalendarEntriesSection
+    on Query$GetSection$section$$CalendarEntriesSection {
+  CopyWith$Query$GetSection$section$$CalendarEntriesSection<
+    Query$GetSection$section$$CalendarEntriesSection
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$CalendarEntriesSection(this, (i) => i);
+}
+
+abstract class CopyWith$Query$GetSection$section$$CalendarEntriesSection<TRes> {
+  factory CopyWith$Query$GetSection$section$$CalendarEntriesSection(
+    Query$GetSection$section$$CalendarEntriesSection instance,
+    TRes Function(Query$GetSection$section$$CalendarEntriesSection) then,
+  ) = _CopyWithImpl$Query$GetSection$section$$CalendarEntriesSection;
+
+  factory CopyWith$Query$GetSection$section$$CalendarEntriesSection.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$CalendarEntriesSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$GetSection$section$$CalendarEntriesSection<TRes>
+    implements CopyWith$Query$GetSection$section$$CalendarEntriesSection<TRes> {
+  _CopyWithImpl$Query$GetSection$section$$CalendarEntriesSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$CalendarEntriesSection _instance;
+
+  final TRes Function(Query$GetSection$section$$CalendarEntriesSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$CalendarEntriesSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$CalendarEntriesSection<TRes>
+    implements CopyWith$Query$GetSection$section$$CalendarEntriesSection<TRes> {
+  _CopyWithStubImpl$Query$GetSection$section$$CalendarEntriesSection(this._res);
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
 }

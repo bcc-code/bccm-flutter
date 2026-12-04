@@ -372,6 +372,7 @@ extension ClientExtension$Fragment$GridSectionItem on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$GridSectionItem? readFragment$GridSectionItem({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -470,6 +471,7 @@ extension UtilityExtension$Fragment$GridSectionItem$item
     on Fragment$GridSectionItem$item {
   CopyWith$Fragment$GridSectionItem$item<Fragment$GridSectionItem$item>
   get copyWith => CopyWith$Fragment$GridSectionItem$item(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Fragment$GridSectionItem$item$$Episode) episode,
     required _T Function(Fragment$GridSectionItem$item$$Show) show,
@@ -3337,6 +3339,7 @@ extension ClientExtension$Fragment$ItemSectionItem on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$ItemSectionItem? readFragment$ItemSectionItem({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -3435,6 +3438,7 @@ extension UtilityExtension$Fragment$ItemSectionItem$item
     on Fragment$ItemSectionItem$item {
   CopyWith$Fragment$ItemSectionItem$item<Fragment$ItemSectionItem$item>
   get copyWith => CopyWith$Fragment$ItemSectionItem$item(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Fragment$ItemSectionItem$item$$Episode) episode,
     required _T Function(Fragment$ItemSectionItem$item$$Show) show,
@@ -6279,6 +6283,7 @@ extension ClientExtension$Fragment$EpisodeThumbnail on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$EpisodeThumbnail? readFragment$EpisodeThumbnail({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -6710,6 +6715,7 @@ extension ClientExtension$Fragment$NavigatablePerson on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatablePerson? readFragment$NavigatablePerson({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -6878,6 +6884,7 @@ extension ClientExtension$Fragment$NavigatableGame on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatableGame? readFragment$NavigatableGame({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -7046,6 +7053,7 @@ extension ClientExtension$Fragment$NavigatableLink on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatableLink? readFragment$NavigatableLink({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -7216,6 +7224,7 @@ extension ClientExtension$Fragment$NavigatablePlaylist
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatablePlaylist? readFragment$NavigatablePlaylist({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -7386,6 +7395,7 @@ extension ClientExtension$Fragment$NavigatablePage on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatablePage? readFragment$NavigatablePage({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -7552,6 +7562,7 @@ extension ClientExtension$Fragment$NavigatableShort on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatableShort? readFragment$NavigatableShort({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -7777,6 +7788,7 @@ extension ClientExtension$Fragment$NavigatableEpisode on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatableEpisode? readFragment$NavigatableEpisode({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -8011,6 +8023,7 @@ extension ClientExtension$Fragment$NavigatableShow on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatableShow? readFragment$NavigatableShow({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -8389,6 +8402,7 @@ extension ClientExtension$Fragment$NavigatableChapter on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$NavigatableChapter? readFragment$NavigatableChapter({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -8758,6 +8772,7 @@ class Fragment$ItemSection {
 extension UtilityExtension$Fragment$ItemSection on Fragment$ItemSection {
   CopyWith$Fragment$ItemSection<Fragment$ItemSection> get copyWith =>
       CopyWith$Fragment$ItemSection(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Fragment$ItemSection$$PosterSection) posterSection,
     required _T Function(Fragment$ItemSection$$FeaturedSection) featuredSection,
@@ -9218,6 +9233,7 @@ extension ClientExtension$Fragment$ItemSection on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$ItemSection? readFragment$ItemSection({
     required Map<String, dynamic> idFields,
     Variables$Fragment$ItemSection? variables,
@@ -19526,6 +19542,7 @@ class Fragment$GridSection {
 extension UtilityExtension$Fragment$GridSection on Fragment$GridSection {
   CopyWith$Fragment$GridSection<Fragment$GridSection> get copyWith =>
       CopyWith$Fragment$GridSection(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Fragment$GridSection$$DefaultGridSection)
     defaultGridSection,
@@ -19768,6 +19785,7 @@ extension ClientExtension$Fragment$GridSection on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$GridSection? readFragment$GridSection({
     required Map<String, dynamic> idFields,
     Variables$Fragment$GridSection? variables,
@@ -21045,6 +21063,15 @@ class Fragment$Section {
       case "AchievementSection":
         return Fragment$Section$$AchievementSection.fromJson(json);
 
+      case "LiveSection":
+        return Fragment$Section$$LiveSection.fromJson(json);
+
+      case "ActionsSection":
+        return Fragment$Section$$ActionsSection.fromJson(json);
+
+      case "CalendarEntriesSection":
+        return Fragment$Section$$CalendarEntriesSection.fromJson(json);
+
       default:
         final l$id = json['id'];
         final l$title = json['title'];
@@ -21124,6 +21151,7 @@ class Fragment$Section {
 extension UtilityExtension$Fragment$Section on Fragment$Section {
   CopyWith$Fragment$Section<Fragment$Section> get copyWith =>
       CopyWith$Fragment$Section(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Fragment$Section$$PosterSection) posterSection,
     required _T Function(Fragment$Section$$FeaturedSection) featuredSection,
@@ -21144,6 +21172,10 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
     pageDetailsSection,
     required _T Function(Fragment$Section$$AchievementSection)
     achievementSection,
+    required _T Function(Fragment$Section$$LiveSection) liveSection,
+    required _T Function(Fragment$Section$$ActionsSection) actionsSection,
+    required _T Function(Fragment$Section$$CalendarEntriesSection)
+    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -21195,6 +21227,17 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
       case "AchievementSection":
         return achievementSection(this as Fragment$Section$$AchievementSection);
 
+      case "LiveSection":
+        return liveSection(this as Fragment$Section$$LiveSection);
+
+      case "ActionsSection":
+        return actionsSection(this as Fragment$Section$$ActionsSection);
+
+      case "CalendarEntriesSection":
+        return calendarEntriesSection(
+          this as Fragment$Section$$CalendarEntriesSection,
+        );
+
       default:
         return orElse();
     }
@@ -21217,6 +21260,10 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
     _T Function(Fragment$Section$$MessageSection)? messageSection,
     _T Function(Fragment$Section$$PageDetailsSection)? pageDetailsSection,
     _T Function(Fragment$Section$$AchievementSection)? achievementSection,
+    _T Function(Fragment$Section$$LiveSection)? liveSection,
+    _T Function(Fragment$Section$$ActionsSection)? actionsSection,
+    _T Function(Fragment$Section$$CalendarEntriesSection)?
+    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -21333,6 +21380,29 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
         if (achievementSection != null) {
           return achievementSection(
             this as Fragment$Section$$AchievementSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "LiveSection":
+        if (liveSection != null) {
+          return liveSection(this as Fragment$Section$$LiveSection);
+        } else {
+          return orElse();
+        }
+
+      case "ActionsSection":
+        if (actionsSection != null) {
+          return actionsSection(this as Fragment$Section$$ActionsSection);
+        } else {
+          return orElse();
+        }
+
+      case "CalendarEntriesSection":
+        if (calendarEntriesSection != null) {
+          return calendarEntriesSection(
+            this as Fragment$Section$$CalendarEntriesSection,
           );
         } else {
           return orElse();
@@ -22567,6 +22637,7 @@ extension ClientExtension$Fragment$Section on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$Section? readFragment$Section({
     required Map<String, dynamic> idFields,
     Variables$Fragment$Section? variables,
@@ -23753,6 +23824,7 @@ extension UtilityExtension$Fragment$Section$$PosterSection$items$items$item
   >
   get copyWith =>
       CopyWith$Fragment$Section$$PosterSection$items$items$item(this, (i) => i);
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$PosterSection$items$items$item$$Episode,
@@ -27067,6 +27139,7 @@ extension UtilityExtension$Fragment$Section$$PosterSection$items$items$item$$Pla
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$PosterSection$items$items$item$$Playlist$items$items$$Episode,
@@ -29452,6 +29525,7 @@ extension UtilityExtension$Fragment$Section$$FeaturedSection$items$items$item
     this,
     (i) => i,
   );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$FeaturedSection$items$items$item$$Episode,
@@ -33544,6 +33618,7 @@ extension UtilityExtension$Fragment$Section$$DefaultSection$items$items$item
     this,
     (i) => i,
   );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$DefaultSection$items$items$item$$Episode,
@@ -37639,6 +37714,7 @@ extension UtilityExtension$Fragment$Section$$CardSection$items$items$item
   >
   get copyWith =>
       CopyWith$Fragment$Section$$CardSection$items$items$item(this, (i) => i);
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$CardSection$items$items$item$$Episode,
@@ -41796,6 +41872,7 @@ extension UtilityExtension$Fragment$Section$$ListSection$items$items$item
   >
   get copyWith =>
       CopyWith$Fragment$Section$$ListSection$items$items$item(this, (i) => i);
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$ListSection$items$items$item$$Episode,
@@ -45826,6 +45903,7 @@ extension UtilityExtension$Fragment$Section$$CardListSection$items$items$item
     this,
     (i) => i,
   );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$CardListSection$items$items$item$$Episode,
@@ -50159,6 +50237,7 @@ extension UtilityExtension$Fragment$Section$$DefaultGridSection$items$items$item
         this,
         (i) => i,
       );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$DefaultGridSection$items$items$item$$Episode,
@@ -54333,6 +54412,7 @@ extension UtilityExtension$Fragment$Section$$PosterGridSection$items$items$item
     this,
     (i) => i,
   );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$PosterGridSection$items$items$item$$Episode,
@@ -58486,6 +58566,7 @@ extension UtilityExtension$Fragment$Section$$IconGridSection$items$items$item
     this,
     (i) => i,
   );
+
   _T when<_T>({
     required _T Function(
       Fragment$Section$$IconGridSection$items$items$item$$Episode,
@@ -65731,6 +65812,452 @@ class _CopyWithStubImpl$Fragment$Section$$AchievementSection<TRes>
   }) => _res;
 }
 
+class Fragment$Section$$LiveSection implements Fragment$Section {
+  Fragment$Section$$LiveSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'LiveSection',
+  });
+
+  factory Fragment$Section$$LiveSection.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$LiveSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$LiveSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$LiveSection
+    on Fragment$Section$$LiveSection {
+  CopyWith$Fragment$Section$$LiveSection<Fragment$Section$$LiveSection>
+  get copyWith => CopyWith$Fragment$Section$$LiveSection(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$Section$$LiveSection<TRes> {
+  factory CopyWith$Fragment$Section$$LiveSection(
+    Fragment$Section$$LiveSection instance,
+    TRes Function(Fragment$Section$$LiveSection) then,
+  ) = _CopyWithImpl$Fragment$Section$$LiveSection;
+
+  factory CopyWith$Fragment$Section$$LiveSection.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$Section$$LiveSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$LiveSection<TRes>
+    implements CopyWith$Fragment$Section$$LiveSection<TRes> {
+  _CopyWithImpl$Fragment$Section$$LiveSection(this._instance, this._then);
+
+  final Fragment$Section$$LiveSection _instance;
+
+  final TRes Function(Fragment$Section$$LiveSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$LiveSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$LiveSection<TRes>
+    implements CopyWith$Fragment$Section$$LiveSection<TRes> {
+  _CopyWithStubImpl$Fragment$Section$$LiveSection(this._res);
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
+class Fragment$Section$$ActionsSection implements Fragment$Section {
+  Fragment$Section$$ActionsSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'ActionsSection',
+  });
+
+  factory Fragment$Section$$ActionsSection.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$ActionsSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$ActionsSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$ActionsSection
+    on Fragment$Section$$ActionsSection {
+  CopyWith$Fragment$Section$$ActionsSection<Fragment$Section$$ActionsSection>
+  get copyWith => CopyWith$Fragment$Section$$ActionsSection(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$Section$$ActionsSection<TRes> {
+  factory CopyWith$Fragment$Section$$ActionsSection(
+    Fragment$Section$$ActionsSection instance,
+    TRes Function(Fragment$Section$$ActionsSection) then,
+  ) = _CopyWithImpl$Fragment$Section$$ActionsSection;
+
+  factory CopyWith$Fragment$Section$$ActionsSection.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$Section$$ActionsSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$ActionsSection<TRes>
+    implements CopyWith$Fragment$Section$$ActionsSection<TRes> {
+  _CopyWithImpl$Fragment$Section$$ActionsSection(this._instance, this._then);
+
+  final Fragment$Section$$ActionsSection _instance;
+
+  final TRes Function(Fragment$Section$$ActionsSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$ActionsSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$ActionsSection<TRes>
+    implements CopyWith$Fragment$Section$$ActionsSection<TRes> {
+  _CopyWithStubImpl$Fragment$Section$$ActionsSection(this._res);
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection implements Fragment$Section {
+  Fragment$Section$$CalendarEntriesSection({
+    required this.id,
+    this.title,
+    this.description,
+    this.$__typename = 'CalendarEntriesSection',
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$CalendarEntriesSection(
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$CalendarEntriesSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection
+    on Fragment$Section$$CalendarEntriesSection {
+  CopyWith$Fragment$Section$$CalendarEntriesSection<
+    Fragment$Section$$CalendarEntriesSection
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection(
+    Fragment$Section$$CalendarEntriesSection instance,
+    TRes Function(Fragment$Section$$CalendarEntriesSection) then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection;
+
+  TRes call({
+    String? id,
+    String? title,
+    String? description,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection<TRes>
+    implements CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection _instance;
+
+  final TRes Function(Fragment$Section$$CalendarEntriesSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection<TRes>
+    implements CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection(this._res);
+
+  TRes _res;
+
+  call({String? id, String? title, String? description, String? $__typename}) =>
+      _res;
+}
+
 class Fragment$CardItem implements Fragment$ItemSectionItem {
   Fragment$CardItem({
     required this.id,
@@ -66128,6 +66655,7 @@ extension ClientExtension$Fragment$CardItem on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Fragment$CardItem? readFragment$CardItem({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -66222,6 +66750,7 @@ class Fragment$CardItem$item implements Fragment$ItemSectionItem$item {
 extension UtilityExtension$Fragment$CardItem$item on Fragment$CardItem$item {
   CopyWith$Fragment$CardItem$item<Fragment$CardItem$item> get copyWith =>
       CopyWith$Fragment$CardItem$item(this, (i) => i);
+
   _T when<_T>({
     required _T Function(Fragment$CardItem$item$$Episode) episode,
     required _T Function(Fragment$CardItem$item$$Show) show,
@@ -69472,9 +70001,11 @@ extension ClientExtension$Query$Page on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$Page>> query$Page(
     Options$Query$Page options,
   ) async => await this.query(options);
+
   graphql.ObservableQuery<Query$Page> watchQuery$Page(
     WatchOptions$Query$Page options,
   ) => this.watchQuery(options);
+
   void writeQuery$Page({
     required Query$Page data,
     required Variables$Query$Page variables,
@@ -69487,6 +70018,7 @@ extension ClientExtension$Query$Page on graphql.GraphQLClient {
     data: data.toJson(),
     broadcast: broadcast,
   );
+
   Query$Page? readQuery$Page({
     required Variables$Query$Page variables,
     bool optimistic = true,

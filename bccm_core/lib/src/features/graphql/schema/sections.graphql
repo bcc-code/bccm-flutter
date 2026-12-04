@@ -194,10 +194,38 @@ type AchievementSection implements Section {
     source: AchievementsSource!
 }
 
+type LiveSection implements Section {
+    id: ID!
+    title: String
+    description: String
+    # Also false when the meeting's live buffer isn't open to the caller.
+    onAir: Boolean! @goField(forceResolver: true)
+    url: String!
+    entry: CalendarEntry @goField(forceResolver: true)
+}
+
 type PageDetailsSection implements Section {
     id: ID!
     title: String
     description: String
+}
+
+type ActionsSection implements Section {
+    id: ID!
+    title: String
+    description: String
+}
+
+type CalendarEntriesSection implements Section {
+    id: ID!
+    title: String
+    description: String
+    groups: [CalendarEntryGroup!]! @goField(forceResolver: true)
+}
+
+type CalendarEntryGroup {
+    entry: CalendarEntry!
+    episodes: [Episode!]!
 }
 
 union SectionItemType = Show | Season | Episode | Page | Link | StudyTopic | Game | Playlist | Short | Person

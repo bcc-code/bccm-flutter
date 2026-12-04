@@ -311,6 +311,154 @@ class _CopyWithStubImpl$Input$EpisodeContext<TRes>
   }) => _res;
 }
 
+enum Enum$LanguageCode {
+  bg,
+  da,
+  de,
+  en,
+  es,
+  fi,
+  fr,
+  hr,
+  hu,
+  it,
+  kha,
+  nb,
+  nl,
+  no,
+  pl,
+  pt,
+  ro,
+  ru,
+  sl,
+  sv,
+  ta,
+  tr,
+  yue,
+  zh,
+  zxx,
+  $unknown;
+
+  factory Enum$LanguageCode.fromJson(String value) =>
+      fromJson$Enum$LanguageCode(value);
+
+  String toJson() => toJson$Enum$LanguageCode(this);
+}
+
+String toJson$Enum$LanguageCode(Enum$LanguageCode e) {
+  switch (e) {
+    case Enum$LanguageCode.bg:
+      return r'bg';
+    case Enum$LanguageCode.da:
+      return r'da';
+    case Enum$LanguageCode.de:
+      return r'de';
+    case Enum$LanguageCode.en:
+      return r'en';
+    case Enum$LanguageCode.es:
+      return r'es';
+    case Enum$LanguageCode.fi:
+      return r'fi';
+    case Enum$LanguageCode.fr:
+      return r'fr';
+    case Enum$LanguageCode.hr:
+      return r'hr';
+    case Enum$LanguageCode.hu:
+      return r'hu';
+    case Enum$LanguageCode.it:
+      return r'it';
+    case Enum$LanguageCode.kha:
+      return r'kha';
+    case Enum$LanguageCode.nb:
+      return r'nb';
+    case Enum$LanguageCode.nl:
+      return r'nl';
+    case Enum$LanguageCode.no:
+      return r'no';
+    case Enum$LanguageCode.pl:
+      return r'pl';
+    case Enum$LanguageCode.pt:
+      return r'pt';
+    case Enum$LanguageCode.ro:
+      return r'ro';
+    case Enum$LanguageCode.ru:
+      return r'ru';
+    case Enum$LanguageCode.sl:
+      return r'sl';
+    case Enum$LanguageCode.sv:
+      return r'sv';
+    case Enum$LanguageCode.ta:
+      return r'ta';
+    case Enum$LanguageCode.tr:
+      return r'tr';
+    case Enum$LanguageCode.yue:
+      return r'yue';
+    case Enum$LanguageCode.zh:
+      return r'zh';
+    case Enum$LanguageCode.zxx:
+      return r'zxx';
+    case Enum$LanguageCode.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$LanguageCode fromJson$Enum$LanguageCode(String value) {
+  switch (value) {
+    case r'bg':
+      return Enum$LanguageCode.bg;
+    case r'da':
+      return Enum$LanguageCode.da;
+    case r'de':
+      return Enum$LanguageCode.de;
+    case r'en':
+      return Enum$LanguageCode.en;
+    case r'es':
+      return Enum$LanguageCode.es;
+    case r'fi':
+      return Enum$LanguageCode.fi;
+    case r'fr':
+      return Enum$LanguageCode.fr;
+    case r'hr':
+      return Enum$LanguageCode.hr;
+    case r'hu':
+      return Enum$LanguageCode.hu;
+    case r'it':
+      return Enum$LanguageCode.it;
+    case r'kha':
+      return Enum$LanguageCode.kha;
+    case r'nb':
+      return Enum$LanguageCode.nb;
+    case r'nl':
+      return Enum$LanguageCode.nl;
+    case r'no':
+      return Enum$LanguageCode.no;
+    case r'pl':
+      return Enum$LanguageCode.pl;
+    case r'pt':
+      return Enum$LanguageCode.pt;
+    case r'ro':
+      return Enum$LanguageCode.ro;
+    case r'ru':
+      return Enum$LanguageCode.ru;
+    case r'sl':
+      return Enum$LanguageCode.sl;
+    case r'sv':
+      return Enum$LanguageCode.sv;
+    case r'ta':
+      return Enum$LanguageCode.ta;
+    case r'tr':
+      return Enum$LanguageCode.tr;
+    case r'yue':
+      return Enum$LanguageCode.yue;
+    case r'zh':
+      return Enum$LanguageCode.zh;
+    case r'zxx':
+      return Enum$LanguageCode.zxx;
+    default:
+      return Enum$LanguageCode.$unknown;
+  }
+}
+
 enum Enum$ImageStyle {
   poster,
   featured,
@@ -352,6 +500,8 @@ Enum$ImageStyle fromJson$Enum$ImageStyle(String value) {
 enum Enum$Status {
   published,
   unlisted,
+  draft,
+  archived,
   $unknown;
 
   factory Enum$Status.fromJson(String value) => fromJson$Enum$Status(value);
@@ -365,6 +515,10 @@ String toJson$Enum$Status(Enum$Status e) {
       return r'published';
     case Enum$Status.unlisted:
       return r'unlisted';
+    case Enum$Status.draft:
+      return r'draft';
+    case Enum$Status.archived:
+      return r'archived';
     case Enum$Status.$unknown:
       return r'$unknown';
   }
@@ -376,6 +530,10 @@ Enum$Status fromJson$Enum$Status(String value) {
       return Enum$Status.published;
     case r'unlisted':
       return Enum$Status.unlisted;
+    case r'draft':
+      return Enum$Status.draft;
+    case r'archived':
+      return Enum$Status.archived;
     default:
       return Enum$Status.$unknown;
   }
@@ -622,7 +780,10 @@ const possibleTypesMap = <String, Set<String>>{
     'MessageSection',
     'WebSection',
     'AchievementSection',
+    'LiveSection',
     'PageDetailsSection',
+    'ActionsSection',
+    'CalendarEntriesSection',
   },
   'ItemSection': {
     'PosterSection',
