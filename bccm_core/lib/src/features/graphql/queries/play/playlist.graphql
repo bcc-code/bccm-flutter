@@ -1,0 +1,26 @@
+query GetPlaylistPage($id: ID!, $first: Int, $offset: Int) {
+  playlist(id: $id) {
+    id
+    items {
+      items {
+        ...PlayableMediaItem
+      }
+    }
+    page {
+      id
+      code
+      title
+      description
+      image
+      images {
+        style
+        url
+      }
+      sections(first: 30) {
+        items {
+          ...Section
+        }
+      }
+    }
+  }
+}
