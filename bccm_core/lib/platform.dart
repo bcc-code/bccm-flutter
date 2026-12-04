@@ -28,7 +28,10 @@ export 'package:bccm_core/src/features/graphql/queries/live/calendar_days.graphq
 export 'package:bccm_core/src/features/graphql/queries/live/live.graphql.dart';
 export 'package:bccm_core/src/features/graphql/queries/persons.graphql.dart';
 export 'package:bccm_core/src/features/graphql/queries/media/show.graphql.dart';
+export 'package:bccm_core/src/features/graphql/queries/play/contributor.graphql.dart';
+export 'package:bccm_core/src/features/graphql/queries/play/event.graphql.dart';
 export 'package:bccm_core/src/features/graphql/queries/play/playlist.graphql.dart';
+export 'package:bccm_core/src/features/graphql/queries/play/show.graphql.dart';
 
 export 'package:bccm_core/src/features/graphql/schema/achievements.graphql.dart';
 export 'package:bccm_core/src/features/graphql/schema/analytics.graphql.dart';

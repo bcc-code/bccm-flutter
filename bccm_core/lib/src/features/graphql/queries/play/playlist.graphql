@@ -1,11 +1,6 @@
 query GetPlaylistPage($id: ID!, $first: Int, $offset: Int) {
   playlist(id: $id) {
     id
-    items {
-      items {
-        ...PlayableMediaItem
-      }
-    }
     page {
       id
       code

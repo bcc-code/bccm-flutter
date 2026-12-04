@@ -1,6 +1,6 @@
 name: bccm_core
 description: Contains core functionality, etc
-version: 2.2.2
+version: 2.3.0
 homepage:
 
 environment:

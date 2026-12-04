@@ -1,0 +1,21 @@
+query GetEventPage($id: ID!, $first: Int, $offset: Int) {
+  event(id: $id) {
+    id
+    page {
+      id
+      code
+      title
+      description
+      image
+      images {
+        style
+        url
+      }
+      sections(first: 30) {
+        items {
+          ...Section
+        }
+      }
+    }
+  }
+}
