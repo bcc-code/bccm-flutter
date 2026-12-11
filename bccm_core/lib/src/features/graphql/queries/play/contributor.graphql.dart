@@ -482,6 +482,7 @@ const documentNodeQueryGetContributorPage = DocumentNode(
     fragmentDefinitionNavigatableShort,
     fragmentDefinitionNavigatableEpisode,
     fragmentDefinitionNavigatableShow,
+    fragmentDefinitionEpisodeVoices,
     fragmentDefinitionEpisodeThumbnail,
     fragmentDefinitionGridSection,
     fragmentDefinitionGridSectionItem,

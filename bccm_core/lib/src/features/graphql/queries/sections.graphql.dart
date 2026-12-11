@@ -1,5 +1,6 @@
 import '../schema/messages.graphql.dart';
 import '../schema/persons.graphql.dart';
+import '../schema/schema.graphql.dart';
 import '../schema/sections.graphql.dart';
 
 import 'dart:async';
@@ -447,6 +448,7 @@ const documentNodeQueryFetchMoreItemsForItemSection = DocumentNode(
     fragmentDefinitionNavigatableShort,
     fragmentDefinitionNavigatableEpisode,
     fragmentDefinitionNavigatableShow,
+    fragmentDefinitionEpisodeVoices,
     fragmentDefinitionEpisodeThumbnail,
     fragmentDefinitionGridSection,
     fragmentDefinitionGridSectionItem,
@@ -707,6 +709,11 @@ class Query$FetchMoreItemsForItemSection$section implements Fragment$Section {
           json,
         );
 
+      case "ShowListSection":
+        return Query$FetchMoreItemsForItemSection$section$$ShowListSection.fromJson(
+          json,
+        );
+
       case "AchievementSection":
         return Query$FetchMoreItemsForItemSection$section$$AchievementSection.fromJson(
           json,
@@ -872,6 +879,10 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
     )
     pageDetailsSection,
     required _T Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection,
+    )
+    showListSection,
+    required _T Function(
       Query$FetchMoreItemsForItemSection$section$$AchievementSection,
     )
     achievementSection,
@@ -967,6 +978,11 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
               as Query$FetchMoreItemsForItemSection$section$$PageDetailsSection,
         );
 
+      case "ShowListSection":
+        return showListSection(
+          this as Query$FetchMoreItemsForItemSection$section$$ShowListSection,
+        );
+
       case "AchievementSection":
         return achievementSection(
           this
@@ -1025,6 +1041,8 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
     messageSection,
     _T Function(Query$FetchMoreItemsForItemSection$section$$PageDetailsSection)?
     pageDetailsSection,
+    _T Function(Query$FetchMoreItemsForItemSection$section$$ShowListSection)?
+    showListSection,
     _T Function(Query$FetchMoreItemsForItemSection$section$$AchievementSection)?
     achievementSection,
     _T Function(Query$FetchMoreItemsForItemSection$section$$LiveSection)?
@@ -1171,6 +1189,15 @@ extension UtilityExtension$Query$FetchMoreItemsForItemSection$section
           return pageDetailsSection(
             this
                 as Query$FetchMoreItemsForItemSection$section$$PageDetailsSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "ShowListSection":
+        if (showListSection != null) {
+          return showListSection(
+            this as Query$FetchMoreItemsForItemSection$section$$ShowListSection,
           );
         } else {
           return orElse();
@@ -2998,11 +3025,13 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     implements
         Fragment$Section$$PosterSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -3013,7 +3042,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
     required this.productionDate,
   });
@@ -3022,6 +3050,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -3032,7 +3061,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     final l$productionDate = json['productionDate'];
     return Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode(
@@ -3044,6 +3072,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -3058,7 +3087,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
           : Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
       productionDate: (l$productionDate as String),
     );
@@ -3068,6 +3096,8 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -3090,8 +3120,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
   final Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   final String productionDate;
@@ -3102,6 +3130,8 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -3122,8 +3152,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     final l$productionDate = productionDate;
@@ -3134,6 +3162,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -3144,11 +3173,11 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     final l$productionDate = productionDate;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -3159,7 +3188,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
       l$productionDate,
     ]);
@@ -3186,6 +3214,11 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -3237,11 +3270,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -3290,6 +3318,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$PosterSectio
       Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -3301,7 +3330,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$PosterSectio
     int? number,
     Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   });
@@ -3348,6 +3376,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterSection$it
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -3358,7 +3387,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterSection$it
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
     Object? productionDate = _undefined,
   }) => _then(
@@ -3369,6 +3397,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterSection$it
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -3394,9 +3425,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterSection$it
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -3464,6 +3492,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PosterSectio
       Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -3475,7 +3504,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PosterSectio
     int? number,
     Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   }) => _res;
@@ -3494,7 +3522,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PosterSectio
 class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$PosterSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -3714,7 +3743,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PosterSectio
 class Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$PosterSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$PosterSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -9188,11 +9218,13 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     implements
         Fragment$Section$$FeaturedSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -9203,7 +9235,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -9211,6 +9242,7 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -9221,7 +9253,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -9232,6 +9263,7 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -9246,7 +9278,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
           : Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -9255,6 +9286,8 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -9277,8 +9310,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
   final Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -9287,6 +9318,8 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -9307,8 +9340,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -9317,6 +9348,7 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -9327,10 +9359,10 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -9341,7 +9373,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -9367,6 +9398,11 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -9418,11 +9454,6 @@ class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$it
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -9466,6 +9497,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$FeaturedSect
       Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -9477,7 +9509,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$FeaturedSect
     int? number,
     Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -9523,6 +9554,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSection$
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -9533,7 +9565,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSection$
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode(
@@ -9543,6 +9574,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSection$
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -9568,9 +9602,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSection$
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -9635,6 +9666,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSect
       Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -9646,7 +9678,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSect
     int? number,
     Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -9664,7 +9695,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSect
 class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$FeaturedSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -9884,7 +9916,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$FeaturedSect
 class Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$FeaturedSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$FeaturedSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -13675,11 +13708,13 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     implements
         Fragment$Section$$DefaultSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -13690,7 +13725,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
     required this.productionDate,
   });
@@ -13699,6 +13733,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -13709,7 +13744,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     final l$productionDate = json['productionDate'];
     return Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode(
@@ -13721,6 +13755,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -13735,7 +13770,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
           : Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
       productionDate: (l$productionDate as String),
     );
@@ -13745,6 +13779,8 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -13767,8 +13803,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
   final Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   final String productionDate;
@@ -13779,6 +13813,8 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -13799,8 +13835,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     final l$productionDate = productionDate;
@@ -13811,6 +13845,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -13821,11 +13856,11 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     final l$productionDate = productionDate;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -13836,7 +13871,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
       l$productionDate,
     ]);
@@ -13863,6 +13897,11 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -13914,11 +13953,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$ite
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -13967,6 +14001,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$DefaultSecti
       Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -13978,7 +14013,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$DefaultSecti
     int? number,
     Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   });
@@ -14025,6 +14059,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSection$i
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -14035,7 +14070,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSection$i
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
     Object? productionDate = _undefined,
   }) => _then(
@@ -14046,6 +14080,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSection$i
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -14071,9 +14108,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSection$i
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -14141,6 +14175,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSecti
       Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -14152,7 +14187,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSecti
     int? number,
     Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   }) => _res;
@@ -14171,7 +14205,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSecti
 class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$DefaultSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -14391,7 +14426,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$DefaultSecti
 class Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$DefaultSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$DefaultSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -18183,12 +18219,14 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     implements
         Fragment$Section$$CardSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$CardItem$item$$Episode,
         Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -18199,7 +18237,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -18207,6 +18244,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -18217,7 +18255,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -18228,6 +18265,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -18242,7 +18280,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
           : Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -18251,6 +18288,8 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -18273,8 +18312,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
   final Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -18283,6 +18320,8 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -18303,8 +18342,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -18313,6 +18350,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -18323,10 +18361,10 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -18337,7 +18375,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -18363,6 +18400,11 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -18414,11 +18456,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -18462,6 +18499,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$CardSection$
       Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -18473,7 +18511,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$CardSection$
     int? number,
     Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -18519,6 +18556,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardSection$item
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -18529,7 +18567,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardSection$item
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode(
@@ -18539,6 +18576,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardSection$item
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -18564,9 +18604,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardSection$item
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -18631,6 +18668,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CardSection$
       Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -18642,7 +18680,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CardSection$
     int? number,
     Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -18661,6 +18698,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     implements
         Fragment$Section$$CardSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$CardItem$item$$Episode$contributors {
   Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -18882,6 +18920,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$
     implements
         Fragment$Section$$CardSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$CardItem$item$$Episode$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$CardSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -22835,11 +22874,13 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     implements
         Fragment$Section$$ListSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -22850,7 +22891,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
     required this.ageRating,
   });
@@ -22859,6 +22899,7 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -22869,7 +22910,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     final l$ageRating = json['ageRating'];
     return Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode(
@@ -22881,6 +22921,7 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -22895,7 +22936,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
           : Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
       ageRating: (l$ageRating as String),
     );
@@ -22905,6 +22945,8 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -22927,8 +22969,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
   final Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   final String ageRating;
@@ -22939,6 +22979,8 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -22959,8 +23001,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     final l$ageRating = ageRating;
@@ -22971,6 +23011,7 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -22981,11 +23022,11 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     final l$ageRating = ageRating;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -22996,7 +23037,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
       l$ageRating,
     ]);
@@ -23023,6 +23063,11 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -23074,11 +23119,6 @@ class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -23127,6 +23167,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ListSection$
       Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -23138,7 +23179,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ListSection$
     int? number,
     Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? ageRating,
   });
@@ -23185,6 +23225,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$item
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -23195,7 +23236,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$item
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
     Object? ageRating = _undefined,
   }) => _then(
@@ -23206,6 +23246,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$item
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -23231,9 +23274,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$item
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -23301,6 +23341,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$
       Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -23312,7 +23353,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$
     int? number,
     Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? ageRating,
   }) => _res;
@@ -23331,7 +23371,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$
 class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$ListSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -23551,7 +23592,8 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ListSection$
 class Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$ListSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$ListSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -27366,12 +27408,14 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     implements
         Fragment$Section$$CardListSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$CardItem$item$$Episode,
         Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -27382,7 +27426,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -27390,6 +27433,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -27400,7 +27444,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -27411,6 +27454,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -27425,7 +27469,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
           : Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -27434,6 +27477,8 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -27456,8 +27501,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
   final Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -27466,6 +27509,8 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -27486,8 +27531,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -27496,6 +27539,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -27506,10 +27550,10 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -27520,7 +27564,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -27546,6 +27589,11 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -27597,11 +27645,6 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -27645,6 +27688,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$CardListSect
       Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -27656,7 +27700,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$CardListSect
     int? number,
     Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -27702,6 +27745,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardListSection$
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -27712,7 +27756,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardListSection$
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode(
@@ -27722,6 +27765,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardListSection$
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -27747,9 +27793,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$CardListSection$
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -27814,6 +27857,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CardListSect
       Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -27825,7 +27869,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$CardListSect
     int? number,
     Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -27844,6 +27887,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     implements
         Fragment$Section$$CardListSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$CardItem$item$$Episode$contributors {
   Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -28065,6 +28109,7 @@ class Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$it
     implements
         Fragment$Section$$CardListSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$CardItem$item$$Episode$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$CardListSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -32080,12 +32125,14 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     implements
         Fragment$Section$$DefaultGridSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$GridSectionItem$item$$Episode,
         Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -32096,7 +32143,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -32104,6 +32150,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -32114,7 +32161,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -32125,6 +32171,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -32139,7 +32186,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
           : Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -32148,6 +32194,8 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -32170,8 +32218,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
   final Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -32180,6 +32226,8 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -32200,8 +32248,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -32210,6 +32256,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -32220,10 +32267,10 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -32234,7 +32281,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -32260,6 +32306,11 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -32311,11 +32362,6 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -32359,6 +32405,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$DefaultGridS
       Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -32370,7 +32417,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$DefaultGridS
     int? number,
     Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -32416,6 +32462,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultGridSecti
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -32426,7 +32473,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultGridSecti
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode(
@@ -32436,6 +32482,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultGridSecti
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -32461,9 +32510,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$DefaultGridSecti
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -32528,6 +32574,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$DefaultGridS
       Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -32539,7 +32586,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$DefaultGridS
     int? number,
     Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -32558,6 +32604,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     implements
         Fragment$Section$$DefaultGridSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$GridSectionItem$item$$Episode$contributors {
   Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -32779,6 +32826,7 @@ class Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items
     implements
         Fragment$Section$$DefaultGridSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$GridSectionItem$item$$Episode$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$DefaultGridSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -36589,12 +36637,14 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     implements
         Fragment$Section$$PosterGridSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$GridSectionItem$item$$Episode,
         Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -36605,7 +36655,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -36613,6 +36662,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -36623,7 +36673,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -36634,6 +36683,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -36648,7 +36698,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
           : Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -36657,6 +36706,8 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -36679,8 +36730,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
   final Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -36689,6 +36738,8 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -36709,8 +36760,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -36719,6 +36768,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -36729,10 +36779,10 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -36743,7 +36793,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -36769,6 +36818,11 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -36820,11 +36874,6 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -36868,6 +36917,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$PosterGridSe
       Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -36879,7 +36929,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$PosterGridSe
     int? number,
     Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -36925,6 +36974,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterGridSectio
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -36935,7 +36985,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterGridSectio
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode(
@@ -36945,6 +36994,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterGridSectio
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -36970,9 +37022,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PosterGridSectio
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -37037,6 +37086,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PosterGridSe
       Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -37048,7 +37098,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PosterGridSe
     int? number,
     Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -37067,6 +37116,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     implements
         Fragment$Section$$PosterGridSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$GridSectionItem$item$$Episode$contributors {
   Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -37288,6 +37338,7 @@ class Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$
     implements
         Fragment$Section$$PosterGridSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$GridSectionItem$item$$Episode$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$PosterGridSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -41095,12 +41146,14 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     implements
         Fragment$Section$$IconGridSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$GridSectionItem$item$$Episode,
         Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item {
   Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -41111,7 +41164,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -41119,6 +41171,7 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -41129,7 +41182,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -41140,6 +41192,7 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -41154,7 +41207,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
           : Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -41163,6 +41215,8 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -41185,8 +41239,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
   final Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -41195,6 +41247,8 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -41215,8 +41269,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -41225,6 +41277,7 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -41235,10 +41288,10 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -41249,7 +41302,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -41275,6 +41327,11 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -41326,11 +41383,6 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -41374,6 +41426,7 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$IconGridSect
       Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -41385,7 +41438,6 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$IconGridSect
     int? number,
     Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -41431,6 +41483,7 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$IconGridSection$
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -41441,7 +41494,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$IconGridSection$
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode(
@@ -41451,6 +41503,9 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$IconGridSection$
                 as List<
                   Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -41476,9 +41531,6 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$IconGridSection$
           ? _instance.season
           : (season
                 as Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -41543,6 +41595,7 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$IconGridSect
       Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -41554,7 +41607,6 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$IconGridSect
     int? number,
     Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -41573,6 +41625,7 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     implements
         Fragment$Section$$IconGridSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$GridSectionItem$item$$Episode$contributors {
   Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -41794,6 +41847,7 @@ class Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$it
     implements
         Fragment$Section$$IconGridSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$GridSectionItem$item$$Episode$contributors$person {
   Query$FetchMoreItemsForItemSection$section$$IconGridSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -48452,6 +48506,8 @@ class Query$FetchMoreItemsForItemSection$section$$PageDetailsSection
   Query$FetchMoreItemsForItemSection$section$$PageDetailsSection({
     this.title,
     this.description,
+    this.headerImageStyle,
+    this.details,
     this.$__typename = 'PageDetailsSection',
     required this.id,
   });
@@ -48461,11 +48517,17 @@ class Query$FetchMoreItemsForItemSection$section$$PageDetailsSection
   ) {
     final l$title = json['title'];
     final l$description = json['description'];
+    final l$headerImageStyle = json['headerImageStyle'];
+    final l$details = json['details'];
     final l$$__typename = json['__typename'];
     final l$id = json['id'];
     return Query$FetchMoreItemsForItemSection$section$$PageDetailsSection(
       title: (l$title as String?),
       description: (l$description as String?),
+      headerImageStyle: l$headerImageStyle == null
+          ? null
+          : fromJson$Enum$ImageStyle((l$headerImageStyle as String)),
+      details: (l$details as String?),
       $__typename: (l$$__typename as String),
       id: (l$id as String),
     );
@@ -48474,6 +48536,10 @@ class Query$FetchMoreItemsForItemSection$section$$PageDetailsSection
   final String? title;
 
   final String? description;
+
+  final Enum$ImageStyle? headerImageStyle;
+
+  final String? details;
 
   final String $__typename;
 
@@ -48485,6 +48551,12 @@ class Query$FetchMoreItemsForItemSection$section$$PageDetailsSection
     _resultData['title'] = l$title;
     final l$description = description;
     _resultData['description'] = l$description;
+    final l$headerImageStyle = headerImageStyle;
+    _resultData['headerImageStyle'] = l$headerImageStyle == null
+        ? null
+        : toJson$Enum$ImageStyle(l$headerImageStyle);
+    final l$details = details;
+    _resultData['details'] = l$details;
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     final l$id = id;
@@ -48496,9 +48568,18 @@ class Query$FetchMoreItemsForItemSection$section$$PageDetailsSection
   int get hashCode {
     final l$title = title;
     final l$description = description;
+    final l$headerImageStyle = headerImageStyle;
+    final l$details = details;
     final l$$__typename = $__typename;
     final l$id = id;
-    return Object.hashAll([l$title, l$description, l$$__typename, l$id]);
+    return Object.hashAll([
+      l$title,
+      l$description,
+      l$headerImageStyle,
+      l$details,
+      l$$__typename,
+      l$id,
+    ]);
   }
 
   @override
@@ -48519,6 +48600,16 @@ class Query$FetchMoreItemsForItemSection$section$$PageDetailsSection
     final l$description = description;
     final lOther$description = other.description;
     if (l$description != lOther$description) {
+      return false;
+    }
+    final l$headerImageStyle = headerImageStyle;
+    final lOther$headerImageStyle = other.headerImageStyle;
+    if (l$headerImageStyle != lOther$headerImageStyle) {
+      return false;
+    }
+    final l$details = details;
+    final lOther$details = other.details;
+    if (l$details != lOther$details) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -48565,6 +48656,8 @@ abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$PageDetailsS
   TRes call({
     String? title,
     String? description,
+    Enum$ImageStyle? headerImageStyle,
+    String? details,
     String? $__typename,
     String? id,
   });
@@ -48595,6 +48688,8 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PageDetailsSecti
   TRes call({
     Object? title = _undefined,
     Object? description = _undefined,
+    Object? headerImageStyle = _undefined,
+    Object? details = _undefined,
     Object? $__typename = _undefined,
     Object? id = _undefined,
   }) => _then(
@@ -48603,6 +48698,10 @@ class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$PageDetailsSecti
       description: description == _undefined
           ? _instance.description
           : (description as String?),
+      headerImageStyle: headerImageStyle == _undefined
+          ? _instance.headerImageStyle
+          : (headerImageStyle as Enum$ImageStyle?),
+      details: details == _undefined ? _instance.details : (details as String?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
@@ -48624,8 +48723,1901 @@ class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$PageDetailsS
 
   TRes _res;
 
-  call({String? title, String? description, String? $__typename, String? id}) =>
-      _res;
+  call({
+    String? title,
+    String? description,
+    Enum$ImageStyle? headerImageStyle,
+    String? details,
+    String? $__typename,
+    String? id,
+  }) => _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection
+    implements
+        Fragment$Section$$ShowListSection,
+        Query$FetchMoreItemsForItemSection$section {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection({
+    required this.groups,
+    this.$__typename = 'ShowListSection',
+    required this.id,
+    this.title,
+    this.description,
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$groups = json['groups'];
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection(
+      groups: (l$groups as List<dynamic>)
+          .map(
+            (e) =>
+                Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+    );
+  }
+
+  final List<Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups>
+  groups;
+
+  final String $__typename;
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$groups = groups;
+    _resultData['groups'] = l$groups.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$groups = groups;
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    return Object.hashAll([
+      Object.hashAll(l$groups.map((v) => v)),
+      l$$__typename,
+      l$id,
+      l$title,
+      l$description,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FetchMoreItemsForItemSection$section$$ShowListSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$groups = groups;
+    final lOther$groups = other.groups;
+    if (l$groups.length != lOther$groups.length) {
+      return false;
+    }
+    for (int i = 0; i < l$groups.length; i++) {
+      final l$groups$entry = l$groups[i];
+      final lOther$groups$entry = lOther$groups[i];
+      if (l$groups$entry != lOther$groups$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection
+    on Query$FetchMoreItemsForItemSection$section$$ShowListSection {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection instance,
+    TRes Function(Query$FetchMoreItemsForItemSection$section$$ShowListSection)
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection;
+
+  TRes call({
+    List<Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups>?
+    groups,
+    String? $__typename,
+    String? id,
+    String? title,
+    String? description,
+  });
+  TRes groups(
+    Iterable<Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups>
+    Function(
+      Iterable<
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? groups = _undefined,
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection(
+      groups: groups == _undefined || groups == null
+          ? _instance.groups
+          : (groups
+                as List<
+                  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+                >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+    ),
+  );
+
+  TRes groups(
+    Iterable<Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups>
+    Function(
+      Iterable<
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    groups: _fn(
+      _instance.groups.map(
+        (e) =>
+            CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    List<Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups>?
+    groups,
+    String? $__typename,
+    String? id,
+    String? title,
+    String? description,
+  }) => _res;
+
+  groups(_fn) => _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+    implements Fragment$Section$$ShowListSection$groups {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups({
+    required this.season,
+    required this.episodes,
+    this.$__typename = 'SeasonGroup',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$season = json['season'];
+    final l$episodes = json['episodes'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+      season:
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season.fromJson(
+            (l$season as Map<String, dynamic>),
+          ),
+      episodes: (l$episodes as List<dynamic>)
+          .map(
+            (e) =>
+                Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season
+  season;
+
+  final List<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+  >
+  episodes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$season = season;
+    _resultData['season'] = l$season.toJson();
+    final l$episodes = episodes;
+    _resultData['episodes'] = l$episodes.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$season = season;
+    final l$episodes = episodes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$season,
+      Object.hashAll(l$episodes.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$season = season;
+    final lOther$season = other.season;
+    if (l$season != lOther$season) {
+      return false;
+    }
+    final l$episodes = episodes;
+    final lOther$episodes = other.episodes;
+    if (l$episodes.length != lOther$episodes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$episodes.length; i++) {
+      final l$episodes$entry = l$episodes[i];
+      final lOther$episodes$entry = lOther$episodes[i];
+      if (l$episodes$entry != lOther$episodes$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+    on Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups;
+
+  TRes call({
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season?
+    season,
+    List<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    >?
+    episodes,
+    String? $__typename,
+  });
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+    TRes
+  >
+  get season;
+  TRes episodes(
+    Iterable<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    >
+    Function(
+      Iterable<
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? season = _undefined,
+    Object? episodes = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+      season: season == _undefined || season == null
+          ? _instance.season
+          : (season
+                as Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season),
+      episodes: episodes == _undefined || episodes == null
+          ? _instance.episodes
+          : (episodes
+                as List<
+                  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+                >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+    TRes
+  >
+  get season {
+    final local$season = _instance.season;
+    return CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+      local$season,
+      (e) => call(season: e),
+    );
+  }
+
+  TRes episodes(
+    Iterable<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    >
+    Function(
+      Iterable<
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    episodes: _fn(
+      _instance.episodes.map(
+        (e) =>
+            CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season?
+    season,
+    List<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    >?
+    episodes,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+    TRes
+  >
+  get season =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season.stub(
+        _res,
+      );
+
+  episodes(_fn) => _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season
+    implements Fragment$Section$$ShowListSection$groups$season {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season({
+    required this.id,
+    required this.title,
+    required this.number,
+    this.$__typename = 'Season',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$number = json['number'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+      id: (l$id as String),
+      title: (l$title as String),
+      number: (l$number as int),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String title;
+
+  final int number;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$number = number;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$number, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season
+    on Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season
+    instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season;
+
+  TRes call({String? id, String? title, int? number, String? $__typename});
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? number = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      number: number == _undefined || number == null
+          ? _instance.number
+          : (number as int),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$season(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? id, String? title, int? number, String? $__typename}) => _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes,
+        Fragment$NavigatableEpisode,
+        Fragment$EpisodeThumbnail,
+        Fragment$EpisodeVoices {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes({
+    required this.id,
+    required this.locked,
+    this.overrideUrl,
+    this.$__typename = 'Episode',
+    required this.title,
+    required this.duration,
+    this.progress,
+    this.image,
+    required this.publishDate,
+    this.number,
+    this.season,
+    required this.contributors,
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$locked = json['locked'];
+    final l$overrideUrl = json['overrideUrl'];
+    final l$$__typename = json['__typename'];
+    final l$title = json['title'];
+    final l$duration = json['duration'];
+    final l$progress = json['progress'];
+    final l$image = json['image'];
+    final l$publishDate = json['publishDate'];
+    final l$number = json['number'];
+    final l$season = json['season'];
+    final l$contributors = json['contributors'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+      id: (l$id as String),
+      locked: (l$locked as bool),
+      overrideUrl: (l$overrideUrl as String?),
+      $__typename: (l$$__typename as String),
+      title: (l$title as String),
+      duration: (l$duration as int),
+      progress: (l$progress as int?),
+      image: (l$image as String?),
+      publishDate: (l$publishDate as String),
+      number: (l$number as int?),
+      season: l$season == null
+          ? null
+          : Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season.fromJson(
+              (l$season as Map<String, dynamic>),
+            ),
+      contributors: (l$contributors as List<dynamic>)
+          .map(
+            (e) =>
+                Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+    );
+  }
+
+  final String id;
+
+  final bool locked;
+
+  final String? overrideUrl;
+
+  final String $__typename;
+
+  final String title;
+
+  final int duration;
+
+  final int? progress;
+
+  final String? image;
+
+  final String publishDate;
+
+  final int? number;
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season?
+  season;
+
+  final List<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+  >
+  contributors;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$locked = locked;
+    _resultData['locked'] = l$locked;
+    final l$overrideUrl = overrideUrl;
+    _resultData['overrideUrl'] = l$overrideUrl;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$duration = duration;
+    _resultData['duration'] = l$duration;
+    final l$progress = progress;
+    _resultData['progress'] = l$progress;
+    final l$image = image;
+    _resultData['image'] = l$image;
+    final l$publishDate = publishDate;
+    _resultData['publishDate'] = l$publishDate;
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$season = season;
+    _resultData['season'] = l$season?.toJson();
+    final l$contributors = contributors;
+    _resultData['contributors'] = l$contributors
+        .map((e) => e.toJson())
+        .toList();
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$locked = locked;
+    final l$overrideUrl = overrideUrl;
+    final l$$__typename = $__typename;
+    final l$title = title;
+    final l$duration = duration;
+    final l$progress = progress;
+    final l$image = image;
+    final l$publishDate = publishDate;
+    final l$number = number;
+    final l$season = season;
+    final l$contributors = contributors;
+    return Object.hashAll([
+      l$id,
+      l$locked,
+      l$overrideUrl,
+      l$$__typename,
+      l$title,
+      l$duration,
+      l$progress,
+      l$image,
+      l$publishDate,
+      l$number,
+      l$season,
+      Object.hashAll(l$contributors.map((v) => v)),
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$locked = locked;
+    final lOther$locked = other.locked;
+    if (l$locked != lOther$locked) {
+      return false;
+    }
+    final l$overrideUrl = overrideUrl;
+    final lOther$overrideUrl = other.overrideUrl;
+    if (l$overrideUrl != lOther$overrideUrl) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$duration = duration;
+    final lOther$duration = other.duration;
+    if (l$duration != lOther$duration) {
+      return false;
+    }
+    final l$progress = progress;
+    final lOther$progress = other.progress;
+    if (l$progress != lOther$progress) {
+      return false;
+    }
+    final l$image = image;
+    final lOther$image = other.image;
+    if (l$image != lOther$image) {
+      return false;
+    }
+    final l$publishDate = publishDate;
+    final lOther$publishDate = other.publishDate;
+    if (l$publishDate != lOther$publishDate) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$season = season;
+    final lOther$season = other.season;
+    if (l$season != lOther$season) {
+      return false;
+    }
+    final l$contributors = contributors;
+    final lOther$contributors = other.contributors;
+    if (l$contributors.length != lOther$contributors.length) {
+      return false;
+    }
+    for (int i = 0; i < l$contributors.length; i++) {
+      final l$contributors$entry = l$contributors[i];
+      final lOther$contributors$entry = lOther$contributors[i];
+      if (l$contributors$entry != lOther$contributors$entry) {
+        return false;
+      }
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    on Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+    instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes;
+
+  TRes call({
+    String? id,
+    bool? locked,
+    String? overrideUrl,
+    String? $__typename,
+    String? title,
+    int? duration,
+    int? progress,
+    String? image,
+    String? publishDate,
+    int? number,
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season?
+    season,
+    List<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    >?
+    contributors,
+  });
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+    TRes
+  >
+  get season;
+  TRes contributors(
+    Iterable<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    >
+    Function(
+      Iterable<
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? locked = _undefined,
+    Object? overrideUrl = _undefined,
+    Object? $__typename = _undefined,
+    Object? title = _undefined,
+    Object? duration = _undefined,
+    Object? progress = _undefined,
+    Object? image = _undefined,
+    Object? publishDate = _undefined,
+    Object? number = _undefined,
+    Object? season = _undefined,
+    Object? contributors = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      locked: locked == _undefined || locked == null
+          ? _instance.locked
+          : (locked as bool),
+      overrideUrl: overrideUrl == _undefined
+          ? _instance.overrideUrl
+          : (overrideUrl as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      duration: duration == _undefined || duration == null
+          ? _instance.duration
+          : (duration as int),
+      progress: progress == _undefined
+          ? _instance.progress
+          : (progress as int?),
+      image: image == _undefined ? _instance.image : (image as String?),
+      publishDate: publishDate == _undefined || publishDate == null
+          ? _instance.publishDate
+          : (publishDate as String),
+      number: number == _undefined ? _instance.number : (number as int?),
+      season: season == _undefined
+          ? _instance.season
+          : (season
+                as Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season?),
+      contributors: contributors == _undefined || contributors == null
+          ? _instance.contributors
+          : (contributors
+                as List<
+                  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+                >),
+    ),
+  );
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+    TRes
+  >
+  get season {
+    final local$season = _instance.season;
+    return local$season == null
+        ? CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season.stub(
+            _then(_instance),
+          )
+        : CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+            local$season,
+            (e) => call(season: e),
+          );
+  }
+
+  TRes contributors(
+    Iterable<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    >
+    Function(
+      Iterable<
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    contributors: _fn(
+      _instance.contributors.map(
+        (e) =>
+            CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? id,
+    bool? locked,
+    String? overrideUrl,
+    String? $__typename,
+    String? title,
+    int? duration,
+    int? progress,
+    String? image,
+    String? publishDate,
+    int? number,
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season?
+    season,
+    List<
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    >?
+    contributors,
+  }) => _res;
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+    TRes
+  >
+  get season =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season.stub(
+        _res,
+      );
+
+  contributors(_fn) => _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$season,
+        Fragment$EpisodeThumbnail$season {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season({
+    required this.number,
+    required this.$show,
+    this.$__typename = 'Season',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$number = json['number'];
+    final l$$show = json['show'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+      number: (l$number as int),
+      $show:
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show.fromJson(
+            (l$$show as Map<String, dynamic>),
+          ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int number;
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show
+  $show;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$$show = $show;
+    _resultData['show'] = l$$show.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$number = number;
+    final l$$show = $show;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$number, l$$show, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$$show = $show;
+    final lOther$$show = other.$show;
+    if (l$$show != lOther$$show) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season
+    on
+        Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season
+    instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season;
+
+  TRes call({
+    int? number,
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show?
+    $show,
+    String? $__typename,
+  });
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show;
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? number = _undefined,
+    Object? $show = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+      number: number == _undefined || number == null
+          ? _instance.number
+          : (number as int),
+      $show: $show == _undefined || $show == null
+          ? _instance.$show
+          : ($show
+                as Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show {
+    final local$$show = _instance.$show;
+    return CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+      local$$show,
+      (e) => call($show: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    int? number,
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show?
+    $show,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show.stub(
+        _res,
+      );
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$season$show,
+        Fragment$EpisodeThumbnail$season$show {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show({
+    required this.title,
+    this.$__typename = 'Show',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$title = json['title'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+      title: (l$title as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String title;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$title = title;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$title, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show
+    on
+        Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show
+    instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show;
+
+  TRes call({String? title, String? $__typename});
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? title = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$season$show(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? title, String? $__typename}) => _res;
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$contributors,
+        Fragment$EpisodeVoices$contributors {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors({
+    required this.person,
+    required this.contributionTypes,
+    this.$__typename = 'Contributor',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$person = json['person'];
+    final l$contributionTypes = json['contributionTypes'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+      person:
+          Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person.fromJson(
+            (l$person as Map<String, dynamic>),
+          ),
+      contributionTypes: (l$contributionTypes as List<dynamic>)
+          .map((e) => fromJson$Enum$ContributionTypeCode((e as String)))
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person
+  person;
+
+  final List<Enum$ContributionTypeCode> contributionTypes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$person = person;
+    _resultData['person'] = l$person.toJson();
+    final l$contributionTypes = contributionTypes;
+    _resultData['contributionTypes'] = l$contributionTypes
+        .map((e) => toJson$Enum$ContributionTypeCode(e))
+        .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$person = person;
+    final l$contributionTypes = contributionTypes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$person,
+      Object.hashAll(l$contributionTypes.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$person = person;
+    final lOther$person = other.person;
+    if (l$person != lOther$person) {
+      return false;
+    }
+    final l$contributionTypes = contributionTypes;
+    final lOther$contributionTypes = other.contributionTypes;
+    if (l$contributionTypes.length != lOther$contributionTypes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$contributionTypes.length; i++) {
+      final l$contributionTypes$entry = l$contributionTypes[i];
+      final lOther$contributionTypes$entry = lOther$contributionTypes[i];
+      if (l$contributionTypes$entry != lOther$contributionTypes$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    on
+        Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+    instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors;
+
+  TRes call({
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person?
+    person,
+    List<Enum$ContributionTypeCode>? contributionTypes,
+    String? $__typename,
+  });
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person;
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? person = _undefined,
+    Object? contributionTypes = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+      person: person == _undefined || person == null
+          ? _instance.person
+          : (person
+                as Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person),
+      contributionTypes:
+          contributionTypes == _undefined || contributionTypes == null
+          ? _instance.contributionTypes
+          : (contributionTypes as List<Enum$ContributionTypeCode>),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person {
+    final local$person = _instance.person;
+    return CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+      local$person,
+      (e) => call(person: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person?
+    person,
+    List<Enum$ContributionTypeCode>? contributionTypes,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person.stub(
+        _res,
+      );
+}
+
+class Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
+  Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person({
+    required this.name,
+    this.$__typename = 'Person',
+  });
+
+  factory Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$name = json['name'];
+    final l$$__typename = json['__typename'];
+    return Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+      name: (l$name as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String name;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$name = name;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$name, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person
+    on
+        Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person {
+  CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person
+  >
+  get copyWith =>
+      CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+  TRes
+> {
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person
+    instance,
+    TRes Function(
+      Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person,
+    )
+    then,
+  ) = _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person;
+
+  factory CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person;
+
+  TRes call({String? name, String? $__typename});
+}
+
+class _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+          TRes
+        > {
+  _CopyWithImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+    this._instance,
+    this._then,
+  );
+
+  final Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person
+  _instance;
+
+  final TRes Function(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? name = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+  TRes
+>
+    implements
+        CopyWith$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$FetchMoreItemsForItemSection$section$$ShowListSection$groups$episodes$contributors$person(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? name, String? $__typename}) => _res;
 }
 
 class Query$FetchMoreItemsForItemSection$section$$AchievementSection
@@ -49746,6 +51738,7 @@ const documentNodeQueryGetSection = DocumentNode(
     fragmentDefinitionNavigatableShort,
     fragmentDefinitionNavigatableEpisode,
     fragmentDefinitionNavigatableShow,
+    fragmentDefinitionEpisodeVoices,
     fragmentDefinitionEpisodeThumbnail,
     fragmentDefinitionGridSection,
     fragmentDefinitionGridSectionItem,
@@ -49954,6 +51947,9 @@ class Query$GetSection$section implements Fragment$Section {
       case "PageDetailsSection":
         return Query$GetSection$section$$PageDetailsSection.fromJson(json);
 
+      case "ShowListSection":
+        return Query$GetSection$section$$ShowListSection.fromJson(json);
+
       case "AchievementSection":
         return Query$GetSection$section$$AchievementSection.fromJson(json);
 
@@ -50072,6 +52068,8 @@ extension UtilityExtension$Query$GetSection$section
     messageSection,
     required _T Function(Query$GetSection$section$$PageDetailsSection)
     pageDetailsSection,
+    required _T Function(Query$GetSection$section$$ShowListSection)
+    showListSection,
     required _T Function(Query$GetSection$section$$AchievementSection)
     achievementSection,
     required _T Function(Query$GetSection$section$$LiveSection) liveSection,
@@ -50139,6 +52137,11 @@ extension UtilityExtension$Query$GetSection$section
           this as Query$GetSection$section$$PageDetailsSection,
         );
 
+      case "ShowListSection":
+        return showListSection(
+          this as Query$GetSection$section$$ShowListSection,
+        );
+
       case "AchievementSection":
         return achievementSection(
           this as Query$GetSection$section$$AchievementSection,
@@ -50178,6 +52181,7 @@ extension UtilityExtension$Query$GetSection$section
     _T Function(Query$GetSection$section$$MessageSection)? messageSection,
     _T Function(Query$GetSection$section$$PageDetailsSection)?
     pageDetailsSection,
+    _T Function(Query$GetSection$section$$ShowListSection)? showListSection,
     _T Function(Query$GetSection$section$$AchievementSection)?
     achievementSection,
     _T Function(Query$GetSection$section$$LiveSection)? liveSection,
@@ -50303,6 +52307,15 @@ extension UtilityExtension$Query$GetSection$section
         if (pageDetailsSection != null) {
           return pageDetailsSection(
             this as Query$GetSection$section$$PageDetailsSection,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "ShowListSection":
+        if (showListSection != null) {
+          return showListSection(
+            this as Query$GetSection$section$$ShowListSection,
           );
         } else {
           return orElse();
@@ -51949,11 +53962,13 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     implements
         Fragment$Section$$PosterSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$GetSection$section$$PosterSection$items$items$item {
   Query$GetSection$section$$PosterSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -51964,7 +53979,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
     required this.productionDate,
   });
@@ -51973,6 +53987,7 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -51983,7 +53998,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     final l$productionDate = json['productionDate'];
     return Query$GetSection$section$$PosterSection$items$items$item$$Episode(
@@ -51995,6 +54009,7 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -52009,7 +54024,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
           : Query$GetSection$section$$PosterSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
       productionDate: (l$productionDate as String),
     );
@@ -52019,6 +54033,8 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -52041,8 +54057,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
   final Query$GetSection$section$$PosterSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   final String productionDate;
@@ -52053,6 +54067,8 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -52073,8 +54089,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     final l$productionDate = productionDate;
@@ -52085,6 +54099,7 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -52095,11 +54110,11 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     final l$productionDate = productionDate;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -52110,7 +54125,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
       l$productionDate,
     ]);
@@ -52137,6 +54151,11 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -52188,11 +54207,6 @@ class Query$GetSection$section$$PosterSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -52239,6 +54253,7 @@ abstract class CopyWith$Query$GetSection$section$$PosterSection$items$items$item
       Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -52250,7 +54265,6 @@ abstract class CopyWith$Query$GetSection$section$$PosterSection$items$items$item
     int? number,
     Query$GetSection$section$$PosterSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   });
@@ -52297,6 +54311,7 @@ class _CopyWithImpl$Query$GetSection$section$$PosterSection$items$items$item$$Ep
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -52307,7 +54322,6 @@ class _CopyWithImpl$Query$GetSection$section$$PosterSection$items$items$item$$Ep
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
     Object? productionDate = _undefined,
   }) => _then(
@@ -52318,6 +54332,9 @@ class _CopyWithImpl$Query$GetSection$section$$PosterSection$items$items$item$$Ep
                 as List<
                   Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -52343,9 +54360,6 @@ class _CopyWithImpl$Query$GetSection$section$$PosterSection$items$items$item$$Ep
           ? _instance.season
           : (season
                 as Query$GetSection$section$$PosterSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -52413,6 +54427,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$PosterSection$items$items$item
       Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -52424,7 +54439,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$PosterSection$items$items$item
     int? number,
     Query$GetSection$section$$PosterSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   }) => _res;
@@ -52443,7 +54457,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$PosterSection$items$items$item
 class Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$PosterSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -52662,7 +54677,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$PosterSection$items$items$item
 class Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$PosterSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$GetSection$section$$PosterSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -57943,11 +59959,13 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     implements
         Fragment$Section$$FeaturedSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$GetSection$section$$FeaturedSection$items$items$item {
   Query$GetSection$section$$FeaturedSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -57958,7 +59976,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -57966,6 +59983,7 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -57976,7 +59994,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$GetSection$section$$FeaturedSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -57987,6 +60004,7 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -58001,7 +60019,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
           : Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -58010,6 +60027,8 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -58032,8 +60051,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
   final Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -58042,6 +60059,8 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -58062,8 +60081,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -58072,6 +60089,7 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -58082,10 +60100,10 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -58096,7 +60114,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -58122,6 +60139,11 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -58173,11 +60195,6 @@ class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -58220,6 +60237,7 @@ abstract class CopyWith$Query$GetSection$section$$FeaturedSection$items$items$it
       Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -58231,7 +60249,6 @@ abstract class CopyWith$Query$GetSection$section$$FeaturedSection$items$items$it
     int? number,
     Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -58277,6 +60294,7 @@ class _CopyWithImpl$Query$GetSection$section$$FeaturedSection$items$items$item$$
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -58287,7 +60305,6 @@ class _CopyWithImpl$Query$GetSection$section$$FeaturedSection$items$items$item$$
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$GetSection$section$$FeaturedSection$items$items$item$$Episode(
@@ -58297,6 +60314,9 @@ class _CopyWithImpl$Query$GetSection$section$$FeaturedSection$items$items$item$$
                 as List<
                   Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -58322,9 +60342,6 @@ class _CopyWithImpl$Query$GetSection$section$$FeaturedSection$items$items$item$$
           ? _instance.season
           : (season
                 as Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -58389,6 +60406,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$FeaturedSection$items$items$it
       Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -58400,7 +60418,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$FeaturedSection$items$items$it
     int? number,
     Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -58418,7 +60435,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$FeaturedSection$items$items$it
 class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$FeaturedSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -58638,7 +60656,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$FeaturedSection$items$items$it
 class Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$FeaturedSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$GetSection$section$$FeaturedSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -62234,11 +64253,13 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     implements
         Fragment$Section$$DefaultSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$GetSection$section$$DefaultSection$items$items$item {
   Query$GetSection$section$$DefaultSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -62249,7 +64270,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
     required this.productionDate,
   });
@@ -62258,6 +64278,7 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -62268,7 +64289,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     final l$productionDate = json['productionDate'];
     return Query$GetSection$section$$DefaultSection$items$items$item$$Episode(
@@ -62280,6 +64300,7 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -62294,7 +64315,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
           : Query$GetSection$section$$DefaultSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
       productionDate: (l$productionDate as String),
     );
@@ -62304,6 +64324,8 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -62326,8 +64348,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
   final Query$GetSection$section$$DefaultSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   final String productionDate;
@@ -62338,6 +64358,8 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -62358,8 +64380,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     final l$productionDate = productionDate;
@@ -62370,6 +64390,7 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -62380,11 +64401,11 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     final l$productionDate = productionDate;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -62395,7 +64416,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
       l$productionDate,
     ]);
@@ -62422,6 +64442,11 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -62473,11 +64498,6 @@ class Query$GetSection$section$$DefaultSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -62524,6 +64544,7 @@ abstract class CopyWith$Query$GetSection$section$$DefaultSection$items$items$ite
       Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -62535,7 +64556,6 @@ abstract class CopyWith$Query$GetSection$section$$DefaultSection$items$items$ite
     int? number,
     Query$GetSection$section$$DefaultSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   });
@@ -62582,6 +64602,7 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultSection$items$items$item$$E
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -62592,7 +64613,6 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultSection$items$items$item$$E
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
     Object? productionDate = _undefined,
   }) => _then(
@@ -62603,6 +64623,9 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultSection$items$items$item$$E
                 as List<
                   Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -62628,9 +64651,6 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultSection$items$items$item$$E
           ? _instance.season
           : (season
                 as Query$GetSection$section$$DefaultSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -62698,6 +64718,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$DefaultSection$items$items$ite
       Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -62709,7 +64730,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$DefaultSection$items$items$ite
     int? number,
     Query$GetSection$section$$DefaultSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? productionDate,
   }) => _res;
@@ -62728,7 +64748,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$DefaultSection$items$items$ite
 class Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$DefaultSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -62948,7 +64969,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$DefaultSection$items$items$ite
 class Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$DefaultSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$GetSection$section$$DefaultSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -66522,12 +68544,14 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     implements
         Fragment$Section$$CardSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$CardItem$item$$Episode,
         Query$GetSection$section$$CardSection$items$items$item {
   Query$GetSection$section$$CardSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -66538,7 +68562,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -66546,6 +68569,7 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -66556,7 +68580,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$GetSection$section$$CardSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -66567,6 +68590,7 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -66581,7 +68605,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
           : Query$GetSection$section$$CardSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -66590,6 +68613,8 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     Query$GetSection$section$$CardSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -66612,8 +68637,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
   final Query$GetSection$section$$CardSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -66622,6 +68645,8 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -66642,8 +68667,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -66652,6 +68675,7 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -66662,10 +68686,10 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -66676,7 +68700,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -66702,6 +68725,11 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -66753,11 +68781,6 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -66799,6 +68822,7 @@ abstract class CopyWith$Query$GetSection$section$$CardSection$items$items$item$$
       Query$GetSection$section$$CardSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -66810,7 +68834,6 @@ abstract class CopyWith$Query$GetSection$section$$CardSection$items$items$item$$
     int? number,
     Query$GetSection$section$$CardSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -66856,6 +68879,7 @@ class _CopyWithImpl$Query$GetSection$section$$CardSection$items$items$item$$Epis
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -66866,7 +68890,6 @@ class _CopyWithImpl$Query$GetSection$section$$CardSection$items$items$item$$Epis
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$GetSection$section$$CardSection$items$items$item$$Episode(
@@ -66876,6 +68899,9 @@ class _CopyWithImpl$Query$GetSection$section$$CardSection$items$items$item$$Epis
                 as List<
                   Query$GetSection$section$$CardSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -66901,9 +68927,6 @@ class _CopyWithImpl$Query$GetSection$section$$CardSection$items$items$item$$Epis
           ? _instance.season
           : (season
                 as Query$GetSection$section$$CardSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -66968,6 +68991,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$CardSection$items$items$item$$
       Query$GetSection$section$$CardSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -66979,7 +69003,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$CardSection$items$items$item$$
     int? number,
     Query$GetSection$section$$CardSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -66998,6 +69021,7 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode$contributo
     implements
         Fragment$Section$$CardSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$CardItem$item$$Episode$contributors {
   Query$GetSection$section$$CardSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -67218,6 +69242,7 @@ class Query$GetSection$section$$CardSection$items$items$item$$Episode$contributo
     implements
         Fragment$Section$$CardSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$CardItem$item$$Episode$contributors$person {
   Query$GetSection$section$$CardSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -70940,11 +72965,13 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     implements
         Fragment$Section$$ListSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Query$GetSection$section$$ListSection$items$items$item {
   Query$GetSection$section$$ListSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -70955,7 +72982,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
     required this.ageRating,
   });
@@ -70964,6 +72990,7 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -70974,7 +73001,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     final l$ageRating = json['ageRating'];
     return Query$GetSection$section$$ListSection$items$items$item$$Episode(
@@ -70986,6 +73012,7 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -71000,7 +73027,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
           : Query$GetSection$section$$ListSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
       ageRating: (l$ageRating as String),
     );
@@ -71010,6 +73036,8 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -71032,8 +73060,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
   final Query$GetSection$section$$ListSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   final String ageRating;
@@ -71044,6 +73070,8 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -71064,8 +73092,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     final l$ageRating = ageRating;
@@ -71076,6 +73102,7 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -71086,11 +73113,11 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     final l$ageRating = ageRating;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -71101,7 +73128,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
       l$ageRating,
     ]);
@@ -71128,6 +73154,11 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -71179,11 +73210,6 @@ class Query$GetSection$section$$ListSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -71230,6 +73256,7 @@ abstract class CopyWith$Query$GetSection$section$$ListSection$items$items$item$$
       Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -71241,7 +73268,6 @@ abstract class CopyWith$Query$GetSection$section$$ListSection$items$items$item$$
     int? number,
     Query$GetSection$section$$ListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? ageRating,
   });
@@ -71288,6 +73314,7 @@ class _CopyWithImpl$Query$GetSection$section$$ListSection$items$items$item$$Epis
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -71298,7 +73325,6 @@ class _CopyWithImpl$Query$GetSection$section$$ListSection$items$items$item$$Epis
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
     Object? ageRating = _undefined,
   }) => _then(
@@ -71309,6 +73335,9 @@ class _CopyWithImpl$Query$GetSection$section$$ListSection$items$items$item$$Epis
                 as List<
                   Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -71334,9 +73363,6 @@ class _CopyWithImpl$Query$GetSection$section$$ListSection$items$items$item$$Epis
           ? _instance.season
           : (season
                 as Query$GetSection$section$$ListSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -71404,6 +73430,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$ListSection$items$items$item$$
       Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -71415,7 +73442,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$ListSection$items$items$item$$
     int? number,
     Query$GetSection$section$$ListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
     String? ageRating,
   }) => _res;
@@ -71434,7 +73460,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$ListSection$items$items$item$$
 class Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors
     implements
         Fragment$Section$$ListSection$items$items$item$$Episode$contributors,
-        Fragment$ItemSectionItem$item$$Episode$contributors {
+        Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors {
   Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors({
     required this.person,
     required this.contributionTypes,
@@ -71653,7 +73680,8 @@ class _CopyWithStubImpl$Query$GetSection$section$$ListSection$items$items$item$$
 class Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors$person
     implements
         Fragment$Section$$ListSection$items$items$item$$Episode$contributors$person,
-        Fragment$ItemSectionItem$item$$Episode$contributors$person {
+        Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
   Query$GetSection$section$$ListSection$items$items$item$$Episode$contributors$person({
     required this.name,
     this.$__typename = 'Person',
@@ -75265,12 +77293,14 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     implements
         Fragment$Section$$CardListSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$CardItem$item$$Episode,
         Query$GetSection$section$$CardListSection$items$items$item {
   Query$GetSection$section$$CardListSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -75281,7 +77311,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -75289,6 +77318,7 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -75299,7 +77329,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$GetSection$section$$CardListSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -75310,6 +77339,7 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -75324,7 +77354,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
           : Query$GetSection$section$$CardListSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -75333,6 +77362,8 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     Query$GetSection$section$$CardListSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -75355,8 +77386,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
   final Query$GetSection$section$$CardListSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -75365,6 +77394,8 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -75385,8 +77416,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -75395,6 +77424,7 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -75405,10 +77435,10 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -75419,7 +77449,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -75445,6 +77474,11 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -75496,11 +77530,6 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -75543,6 +77572,7 @@ abstract class CopyWith$Query$GetSection$section$$CardListSection$items$items$it
       Query$GetSection$section$$CardListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -75554,7 +77584,6 @@ abstract class CopyWith$Query$GetSection$section$$CardListSection$items$items$it
     int? number,
     Query$GetSection$section$$CardListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -75600,6 +77629,7 @@ class _CopyWithImpl$Query$GetSection$section$$CardListSection$items$items$item$$
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -75610,7 +77640,6 @@ class _CopyWithImpl$Query$GetSection$section$$CardListSection$items$items$item$$
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$GetSection$section$$CardListSection$items$items$item$$Episode(
@@ -75620,6 +77649,9 @@ class _CopyWithImpl$Query$GetSection$section$$CardListSection$items$items$item$$
                 as List<
                   Query$GetSection$section$$CardListSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -75645,9 +77677,6 @@ class _CopyWithImpl$Query$GetSection$section$$CardListSection$items$items$item$$
           ? _instance.season
           : (season
                 as Query$GetSection$section$$CardListSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -75712,6 +77741,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$CardListSection$items$items$it
       Query$GetSection$section$$CardListSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -75723,7 +77753,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$CardListSection$items$items$it
     int? number,
     Query$GetSection$section$$CardListSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -75742,6 +77771,7 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode$contri
     implements
         Fragment$Section$$CardListSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$CardItem$item$$Episode$contributors {
   Query$GetSection$section$$CardListSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -75963,6 +77993,7 @@ class Query$GetSection$section$$CardListSection$items$items$item$$Episode$contri
     implements
         Fragment$Section$$CardListSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$CardItem$item$$Episode$contributors$person {
   Query$GetSection$section$$CardListSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -79816,12 +81847,14 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     implements
         Fragment$Section$$DefaultGridSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$GridSectionItem$item$$Episode,
         Query$GetSection$section$$DefaultGridSection$items$items$item {
   Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -79832,7 +81865,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -79840,6 +81872,7 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -79850,7 +81883,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -79861,6 +81893,7 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -79875,7 +81908,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
           : Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -79884,6 +81916,8 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -79906,8 +81940,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
   final Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -79916,6 +81948,8 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -79936,8 +81970,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -79946,6 +81978,7 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -79956,10 +81989,10 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -79970,7 +82003,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -79996,6 +82028,11 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -80047,11 +82084,6 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -80094,6 +82126,7 @@ abstract class CopyWith$Query$GetSection$section$$DefaultGridSection$items$items
       Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -80105,7 +82138,6 @@ abstract class CopyWith$Query$GetSection$section$$DefaultGridSection$items$items
     int? number,
     Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -80151,6 +82183,7 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultGridSection$items$items$ite
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -80161,7 +82194,6 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultGridSection$items$items$ite
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode(
@@ -80171,6 +82203,9 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultGridSection$items$items$ite
                 as List<
                   Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -80196,9 +82231,6 @@ class _CopyWithImpl$Query$GetSection$section$$DefaultGridSection$items$items$ite
           ? _instance.season
           : (season
                 as Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -80263,6 +82295,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$DefaultGridSection$items$items
       Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -80274,7 +82307,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$DefaultGridSection$items$items
     int? number,
     Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -80293,6 +82325,7 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$con
     implements
         Fragment$Section$$DefaultGridSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$GridSectionItem$item$$Episode$contributors {
   Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -80514,6 +82547,7 @@ class Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$con
     implements
         Fragment$Section$$DefaultGridSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$GridSectionItem$item$$Episode$contributors$person {
   Query$GetSection$section$$DefaultGridSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -84163,12 +86197,14 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     implements
         Fragment$Section$$PosterGridSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$GridSectionItem$item$$Episode,
         Query$GetSection$section$$PosterGridSection$items$items$item {
   Query$GetSection$section$$PosterGridSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -84179,7 +86215,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -84187,6 +86222,7 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -84197,7 +86233,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$GetSection$section$$PosterGridSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -84208,6 +86243,7 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -84222,7 +86258,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
           : Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -84231,6 +86266,8 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -84253,8 +86290,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
   final Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -84263,6 +86298,8 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -84283,8 +86320,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -84293,6 +86328,7 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -84303,10 +86339,10 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -84317,7 +86353,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -84343,6 +86378,11 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -84394,11 +86434,6 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -84441,6 +86476,7 @@ abstract class CopyWith$Query$GetSection$section$$PosterGridSection$items$items$
       Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -84452,7 +86488,6 @@ abstract class CopyWith$Query$GetSection$section$$PosterGridSection$items$items$
     int? number,
     Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -84498,6 +86533,7 @@ class _CopyWithImpl$Query$GetSection$section$$PosterGridSection$items$items$item
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -84508,7 +86544,6 @@ class _CopyWithImpl$Query$GetSection$section$$PosterGridSection$items$items$item
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$GetSection$section$$PosterGridSection$items$items$item$$Episode(
@@ -84518,6 +86553,9 @@ class _CopyWithImpl$Query$GetSection$section$$PosterGridSection$items$items$item
                 as List<
                   Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -84543,9 +86581,6 @@ class _CopyWithImpl$Query$GetSection$section$$PosterGridSection$items$items$item
           ? _instance.season
           : (season
                 as Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -84610,6 +86645,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$PosterGridSection$items$items$
       Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -84621,7 +86657,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$PosterGridSection$items$items$
     int? number,
     Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -84640,6 +86675,7 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$cont
     implements
         Fragment$Section$$PosterGridSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$GridSectionItem$item$$Episode$contributors {
   Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -84861,6 +86897,7 @@ class Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$cont
     implements
         Fragment$Section$$PosterGridSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$GridSectionItem$item$$Episode$contributors$person {
   Query$GetSection$section$$PosterGridSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -88483,12 +90520,14 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     implements
         Fragment$Section$$IconGridSection$items$items$item$$Episode,
         Fragment$ItemSectionItem$item$$Episode,
+        Fragment$EpisodeVoices,
         Fragment$EpisodeThumbnail,
         Fragment$NavigatableEpisode,
         Fragment$GridSectionItem$item$$Episode,
         Query$GetSection$section$$IconGridSection$items$items$item {
   Query$GetSection$section$$IconGridSection$items$items$item$$Episode({
     required this.contributors,
+    this.$__typename = 'Episode',
     required this.description,
     required this.id,
     required this.title,
@@ -88499,7 +90538,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     required this.publishDate,
     this.number,
     this.season,
-    this.$__typename = 'Episode',
     this.overrideUrl,
   });
 
@@ -88507,6 +90545,7 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     Map<String, dynamic> json,
   ) {
     final l$contributors = json['contributors'];
+    final l$$__typename = json['__typename'];
     final l$description = json['description'];
     final l$id = json['id'];
     final l$title = json['title'];
@@ -88517,7 +90556,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     final l$publishDate = json['publishDate'];
     final l$number = json['number'];
     final l$season = json['season'];
-    final l$$__typename = json['__typename'];
     final l$overrideUrl = json['overrideUrl'];
     return Query$GetSection$section$$IconGridSection$items$items$item$$Episode(
       contributors: (l$contributors as List<dynamic>)
@@ -88528,6 +90566,7 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
                 ),
           )
           .toList(),
+      $__typename: (l$$__typename as String),
       description: (l$description as String),
       id: (l$id as String),
       title: (l$title as String),
@@ -88542,7 +90581,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
           : Query$GetSection$section$$IconGridSection$items$items$item$$Episode$season.fromJson(
               (l$season as Map<String, dynamic>),
             ),
-      $__typename: (l$$__typename as String),
       overrideUrl: (l$overrideUrl as String?),
     );
   }
@@ -88551,6 +90589,8 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contributors
   >
   contributors;
+
+  final String $__typename;
 
   final String description;
 
@@ -88573,8 +90613,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
   final Query$GetSection$section$$IconGridSection$items$items$item$$Episode$season?
   season;
 
-  final String $__typename;
-
   final String? overrideUrl;
 
   Map<String, dynamic> toJson() {
@@ -88583,6 +90621,8 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     _resultData['contributors'] = l$contributors
         .map((e) => e.toJson())
         .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
     final l$description = description;
     _resultData['description'] = l$description;
     final l$id = id;
@@ -88603,8 +90643,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     _resultData['number'] = l$number;
     final l$season = season;
     _resultData['season'] = l$season?.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     final l$overrideUrl = overrideUrl;
     _resultData['overrideUrl'] = l$overrideUrl;
     return _resultData;
@@ -88613,6 +90651,7 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
   @override
   int get hashCode {
     final l$contributors = contributors;
+    final l$$__typename = $__typename;
     final l$description = description;
     final l$id = id;
     final l$title = title;
@@ -88623,10 +90662,10 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     final l$publishDate = publishDate;
     final l$number = number;
     final l$season = season;
-    final l$$__typename = $__typename;
     final l$overrideUrl = overrideUrl;
     return Object.hashAll([
       Object.hashAll(l$contributors.map((v) => v)),
+      l$$__typename,
       l$description,
       l$id,
       l$title,
@@ -88637,7 +90676,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
       l$publishDate,
       l$number,
       l$season,
-      l$$__typename,
       l$overrideUrl,
     ]);
   }
@@ -88663,6 +90701,11 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
       if (l$contributors$entry != lOther$contributors$entry) {
         return false;
       }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
     }
     final l$description = description;
     final lOther$description = other.description;
@@ -88714,11 +90757,6 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode
     if (l$season != lOther$season) {
       return false;
     }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
     final l$overrideUrl = overrideUrl;
     final lOther$overrideUrl = other.overrideUrl;
     if (l$overrideUrl != lOther$overrideUrl) {
@@ -88761,6 +90799,7 @@ abstract class CopyWith$Query$GetSection$section$$IconGridSection$items$items$it
       Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -88772,7 +90811,6 @@ abstract class CopyWith$Query$GetSection$section$$IconGridSection$items$items$it
     int? number,
     Query$GetSection$section$$IconGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   });
   TRes contributors(
@@ -88818,6 +90856,7 @@ class _CopyWithImpl$Query$GetSection$section$$IconGridSection$items$items$item$$
 
   TRes call({
     Object? contributors = _undefined,
+    Object? $__typename = _undefined,
     Object? description = _undefined,
     Object? id = _undefined,
     Object? title = _undefined,
@@ -88828,7 +90867,6 @@ class _CopyWithImpl$Query$GetSection$section$$IconGridSection$items$items$item$$
     Object? publishDate = _undefined,
     Object? number = _undefined,
     Object? season = _undefined,
-    Object? $__typename = _undefined,
     Object? overrideUrl = _undefined,
   }) => _then(
     Query$GetSection$section$$IconGridSection$items$items$item$$Episode(
@@ -88838,6 +90876,9 @@ class _CopyWithImpl$Query$GetSection$section$$IconGridSection$items$items$item$$
                 as List<
                   Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contributors
                 >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
       description: description == _undefined || description == null
           ? _instance.description
           : (description as String),
@@ -88863,9 +90904,6 @@ class _CopyWithImpl$Query$GetSection$section$$IconGridSection$items$items$item$$
           ? _instance.season
           : (season
                 as Query$GetSection$section$$IconGridSection$items$items$item$$Episode$season?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
       overrideUrl: overrideUrl == _undefined
           ? _instance.overrideUrl
           : (overrideUrl as String?),
@@ -88930,6 +90968,7 @@ class _CopyWithStubImpl$Query$GetSection$section$$IconGridSection$items$items$it
       Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contributors
     >?
     contributors,
+    String? $__typename,
     String? description,
     String? id,
     String? title,
@@ -88941,7 +90980,6 @@ class _CopyWithStubImpl$Query$GetSection$section$$IconGridSection$items$items$it
     int? number,
     Query$GetSection$section$$IconGridSection$items$items$item$$Episode$season?
     season,
-    String? $__typename,
     String? overrideUrl,
   }) => _res;
 
@@ -88960,6 +90998,7 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contri
     implements
         Fragment$Section$$IconGridSection$items$items$item$$Episode$contributors,
         Fragment$ItemSectionItem$item$$Episode$contributors,
+        Fragment$EpisodeVoices$contributors,
         Fragment$GridSectionItem$item$$Episode$contributors {
   Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contributors({
     required this.person,
@@ -89181,6 +91220,7 @@ class Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contri
     implements
         Fragment$Section$$IconGridSection$items$items$item$$Episode$contributors$person,
         Fragment$ItemSectionItem$item$$Episode$contributors$person,
+        Fragment$EpisodeVoices$contributors$person,
         Fragment$GridSectionItem$item$$Episode$contributors$person {
   Query$GetSection$section$$IconGridSection$items$items$item$$Episode$contributors$person({
     required this.name,
@@ -95363,6 +97403,8 @@ class Query$GetSection$section$$PageDetailsSection
   Query$GetSection$section$$PageDetailsSection({
     this.title,
     this.description,
+    this.headerImageStyle,
+    this.details,
     this.$__typename = 'PageDetailsSection',
     required this.id,
   });
@@ -95372,11 +97414,17 @@ class Query$GetSection$section$$PageDetailsSection
   ) {
     final l$title = json['title'];
     final l$description = json['description'];
+    final l$headerImageStyle = json['headerImageStyle'];
+    final l$details = json['details'];
     final l$$__typename = json['__typename'];
     final l$id = json['id'];
     return Query$GetSection$section$$PageDetailsSection(
       title: (l$title as String?),
       description: (l$description as String?),
+      headerImageStyle: l$headerImageStyle == null
+          ? null
+          : fromJson$Enum$ImageStyle((l$headerImageStyle as String)),
+      details: (l$details as String?),
       $__typename: (l$$__typename as String),
       id: (l$id as String),
     );
@@ -95385,6 +97433,10 @@ class Query$GetSection$section$$PageDetailsSection
   final String? title;
 
   final String? description;
+
+  final Enum$ImageStyle? headerImageStyle;
+
+  final String? details;
 
   final String $__typename;
 
@@ -95396,6 +97448,12 @@ class Query$GetSection$section$$PageDetailsSection
     _resultData['title'] = l$title;
     final l$description = description;
     _resultData['description'] = l$description;
+    final l$headerImageStyle = headerImageStyle;
+    _resultData['headerImageStyle'] = l$headerImageStyle == null
+        ? null
+        : toJson$Enum$ImageStyle(l$headerImageStyle);
+    final l$details = details;
+    _resultData['details'] = l$details;
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     final l$id = id;
@@ -95407,9 +97465,18 @@ class Query$GetSection$section$$PageDetailsSection
   int get hashCode {
     final l$title = title;
     final l$description = description;
+    final l$headerImageStyle = headerImageStyle;
+    final l$details = details;
     final l$$__typename = $__typename;
     final l$id = id;
-    return Object.hashAll([l$title, l$description, l$$__typename, l$id]);
+    return Object.hashAll([
+      l$title,
+      l$description,
+      l$headerImageStyle,
+      l$details,
+      l$$__typename,
+      l$id,
+    ]);
   }
 
   @override
@@ -95429,6 +97496,16 @@ class Query$GetSection$section$$PageDetailsSection
     final l$description = description;
     final lOther$description = other.description;
     if (l$description != lOther$description) {
+      return false;
+    }
+    final l$headerImageStyle = headerImageStyle;
+    final lOther$headerImageStyle = other.headerImageStyle;
+    if (l$headerImageStyle != lOther$headerImageStyle) {
+      return false;
+    }
+    final l$details = details;
+    final lOther$details = other.details;
+    if (l$details != lOther$details) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -95466,6 +97543,8 @@ abstract class CopyWith$Query$GetSection$section$$PageDetailsSection<TRes> {
   TRes call({
     String? title,
     String? description,
+    Enum$ImageStyle? headerImageStyle,
+    String? details,
     String? $__typename,
     String? id,
   });
@@ -95487,6 +97566,8 @@ class _CopyWithImpl$Query$GetSection$section$$PageDetailsSection<TRes>
   TRes call({
     Object? title = _undefined,
     Object? description = _undefined,
+    Object? headerImageStyle = _undefined,
+    Object? details = _undefined,
     Object? $__typename = _undefined,
     Object? id = _undefined,
   }) => _then(
@@ -95495,6 +97576,10 @@ class _CopyWithImpl$Query$GetSection$section$$PageDetailsSection<TRes>
       description: description == _undefined
           ? _instance.description
           : (description as String?),
+      headerImageStyle: headerImageStyle == _undefined
+          ? _instance.headerImageStyle
+          : (headerImageStyle as Enum$ImageStyle?),
+      details: details == _undefined ? _instance.details : (details as String?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
@@ -95509,8 +97594,1791 @@ class _CopyWithStubImpl$Query$GetSection$section$$PageDetailsSection<TRes>
 
   TRes _res;
 
-  call({String? title, String? description, String? $__typename, String? id}) =>
-      _res;
+  call({
+    String? title,
+    String? description,
+    Enum$ImageStyle? headerImageStyle,
+    String? details,
+    String? $__typename,
+    String? id,
+  }) => _res;
+}
+
+class Query$GetSection$section$$ShowListSection
+    implements Fragment$Section$$ShowListSection, Query$GetSection$section {
+  Query$GetSection$section$$ShowListSection({
+    required this.groups,
+    this.$__typename = 'ShowListSection',
+    required this.id,
+    this.title,
+    this.description,
+  });
+
+  factory Query$GetSection$section$$ShowListSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$groups = json['groups'];
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    return Query$GetSection$section$$ShowListSection(
+      groups: (l$groups as List<dynamic>)
+          .map(
+            (e) => Query$GetSection$section$$ShowListSection$groups.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+    );
+  }
+
+  final List<Query$GetSection$section$$ShowListSection$groups> groups;
+
+  final String $__typename;
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$groups = groups;
+    _resultData['groups'] = l$groups.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$groups = groups;
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    return Object.hashAll([
+      Object.hashAll(l$groups.map((v) => v)),
+      l$$__typename,
+      l$id,
+      l$title,
+      l$description,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$ShowListSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$groups = groups;
+    final lOther$groups = other.groups;
+    if (l$groups.length != lOther$groups.length) {
+      return false;
+    }
+    for (int i = 0; i < l$groups.length; i++) {
+      final l$groups$entry = l$groups[i];
+      final lOther$groups$entry = lOther$groups[i];
+      if (l$groups$entry != lOther$groups$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection
+    on Query$GetSection$section$$ShowListSection {
+  CopyWith$Query$GetSection$section$$ShowListSection<
+    Query$GetSection$section$$ShowListSection
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection(this, (i) => i);
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection<TRes> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection(
+    Query$GetSection$section$$ShowListSection instance,
+    TRes Function(Query$GetSection$section$$ShowListSection) then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection.stub(TRes res) =
+      _CopyWithStubImpl$Query$GetSection$section$$ShowListSection;
+
+  TRes call({
+    List<Query$GetSection$section$$ShowListSection$groups>? groups,
+    String? $__typename,
+    String? id,
+    String? title,
+    String? description,
+  });
+  TRes groups(
+    Iterable<Query$GetSection$section$$ShowListSection$groups> Function(
+      Iterable<
+        CopyWith$Query$GetSection$section$$ShowListSection$groups<
+          Query$GetSection$section$$ShowListSection$groups
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection<TRes>
+    implements CopyWith$Query$GetSection$section$$ShowListSection<TRes> {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection _instance;
+
+  final TRes Function(Query$GetSection$section$$ShowListSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? groups = _undefined,
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection(
+      groups: groups == _undefined || groups == null
+          ? _instance.groups
+          : (groups as List<Query$GetSection$section$$ShowListSection$groups>),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+    ),
+  );
+
+  TRes groups(
+    Iterable<Query$GetSection$section$$ShowListSection$groups> Function(
+      Iterable<
+        CopyWith$Query$GetSection$section$$ShowListSection$groups<
+          Query$GetSection$section$$ShowListSection$groups
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    groups: _fn(
+      _instance.groups.map(
+        (e) => CopyWith$Query$GetSection$section$$ShowListSection$groups(
+          e,
+          (i) => i,
+        ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection<TRes>
+    implements CopyWith$Query$GetSection$section$$ShowListSection<TRes> {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection(this._res);
+
+  TRes _res;
+
+  call({
+    List<Query$GetSection$section$$ShowListSection$groups>? groups,
+    String? $__typename,
+    String? id,
+    String? title,
+    String? description,
+  }) => _res;
+
+  groups(_fn) => _res;
+}
+
+class Query$GetSection$section$$ShowListSection$groups
+    implements Fragment$Section$$ShowListSection$groups {
+  Query$GetSection$section$$ShowListSection$groups({
+    required this.season,
+    required this.episodes,
+    this.$__typename = 'SeasonGroup',
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$season = json['season'];
+    final l$episodes = json['episodes'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ShowListSection$groups(
+      season: Query$GetSection$section$$ShowListSection$groups$season.fromJson(
+        (l$season as Map<String, dynamic>),
+      ),
+      episodes: (l$episodes as List<dynamic>)
+          .map(
+            (e) =>
+                Query$GetSection$section$$ShowListSection$groups$episodes.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$GetSection$section$$ShowListSection$groups$season season;
+
+  final List<Query$GetSection$section$$ShowListSection$groups$episodes>
+  episodes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$season = season;
+    _resultData['season'] = l$season.toJson();
+    final l$episodes = episodes;
+    _resultData['episodes'] = l$episodes.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$season = season;
+    final l$episodes = episodes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$season,
+      Object.hashAll(l$episodes.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$ShowListSection$groups ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$season = season;
+    final lOther$season = other.season;
+    if (l$season != lOther$season) {
+      return false;
+    }
+    final l$episodes = episodes;
+    final lOther$episodes = other.episodes;
+    if (l$episodes.length != lOther$episodes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$episodes.length; i++) {
+      final l$episodes$entry = l$episodes[i];
+      final lOther$episodes$entry = lOther$episodes[i];
+      if (l$episodes$entry != lOther$episodes$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups
+    on Query$GetSection$section$$ShowListSection$groups {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups<
+    Query$GetSection$section$$ShowListSection$groups
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups(this, (i) => i);
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups<TRes> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups(
+    Query$GetSection$section$$ShowListSection$groups instance,
+    TRes Function(Query$GetSection$section$$ShowListSection$groups) then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups;
+
+  TRes call({
+    Query$GetSection$section$$ShowListSection$groups$season? season,
+    List<Query$GetSection$section$$ShowListSection$groups$episodes>? episodes,
+    String? $__typename,
+  });
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$season<TRes>
+  get season;
+  TRes episodes(
+    Iterable<Query$GetSection$section$$ShowListSection$groups$episodes>
+    Function(
+      Iterable<
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes<
+          Query$GetSection$section$$ShowListSection$groups$episodes
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups<TRes>
+    implements CopyWith$Query$GetSection$section$$ShowListSection$groups<TRes> {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups _instance;
+
+  final TRes Function(Query$GetSection$section$$ShowListSection$groups) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? season = _undefined,
+    Object? episodes = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection$groups(
+      season: season == _undefined || season == null
+          ? _instance.season
+          : (season as Query$GetSection$section$$ShowListSection$groups$season),
+      episodes: episodes == _undefined || episodes == null
+          ? _instance.episodes
+          : (episodes
+                as List<
+                  Query$GetSection$section$$ShowListSection$groups$episodes
+                >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$season<TRes>
+  get season {
+    final local$season = _instance.season;
+    return CopyWith$Query$GetSection$section$$ShowListSection$groups$season(
+      local$season,
+      (e) => call(season: e),
+    );
+  }
+
+  TRes episodes(
+    Iterable<Query$GetSection$section$$ShowListSection$groups$episodes>
+    Function(
+      Iterable<
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes<
+          Query$GetSection$section$$ShowListSection$groups$episodes
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    episodes: _fn(
+      _instance.episodes.map(
+        (e) =>
+            CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups<TRes>
+    implements CopyWith$Query$GetSection$section$$ShowListSection$groups<TRes> {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups(this._res);
+
+  TRes _res;
+
+  call({
+    Query$GetSection$section$$ShowListSection$groups$season? season,
+    List<Query$GetSection$section$$ShowListSection$groups$episodes>? episodes,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$season<TRes>
+  get season =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$season.stub(
+        _res,
+      );
+
+  episodes(_fn) => _res;
+}
+
+class Query$GetSection$section$$ShowListSection$groups$season
+    implements Fragment$Section$$ShowListSection$groups$season {
+  Query$GetSection$section$$ShowListSection$groups$season({
+    required this.id,
+    required this.title,
+    required this.number,
+    this.$__typename = 'Season',
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups$season.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$number = json['number'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ShowListSection$groups$season(
+      id: (l$id as String),
+      title: (l$title as String),
+      number: (l$number as int),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String title;
+
+  final int number;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$number = number;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$number, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$ShowListSection$groups$season ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups$season
+    on Query$GetSection$section$$ShowListSection$groups$season {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$season<
+    Query$GetSection$section$$ShowListSection$groups$season
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$season(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups$season<
+  TRes
+> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$season(
+    Query$GetSection$section$$ShowListSection$groups$season instance,
+    TRes Function(Query$GetSection$section$$ShowListSection$groups$season) then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$season;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$season.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$season;
+
+  TRes call({String? id, String? title, int? number, String? $__typename});
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$season<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$season<TRes> {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$season(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups$season _instance;
+
+  final TRes Function(Query$GetSection$section$$ShowListSection$groups$season)
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? number = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection$groups$season(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      number: number == _undefined || number == null
+          ? _instance.number
+          : (number as int),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$season<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$season<TRes> {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$season(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? id, String? title, int? number, String? $__typename}) => _res;
+}
+
+class Query$GetSection$section$$ShowListSection$groups$episodes
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes,
+        Fragment$NavigatableEpisode,
+        Fragment$EpisodeThumbnail,
+        Fragment$EpisodeVoices {
+  Query$GetSection$section$$ShowListSection$groups$episodes({
+    required this.id,
+    required this.locked,
+    this.overrideUrl,
+    this.$__typename = 'Episode',
+    required this.title,
+    required this.duration,
+    this.progress,
+    this.image,
+    required this.publishDate,
+    this.number,
+    this.season,
+    required this.contributors,
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups$episodes.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$locked = json['locked'];
+    final l$overrideUrl = json['overrideUrl'];
+    final l$$__typename = json['__typename'];
+    final l$title = json['title'];
+    final l$duration = json['duration'];
+    final l$progress = json['progress'];
+    final l$image = json['image'];
+    final l$publishDate = json['publishDate'];
+    final l$number = json['number'];
+    final l$season = json['season'];
+    final l$contributors = json['contributors'];
+    return Query$GetSection$section$$ShowListSection$groups$episodes(
+      id: (l$id as String),
+      locked: (l$locked as bool),
+      overrideUrl: (l$overrideUrl as String?),
+      $__typename: (l$$__typename as String),
+      title: (l$title as String),
+      duration: (l$duration as int),
+      progress: (l$progress as int?),
+      image: (l$image as String?),
+      publishDate: (l$publishDate as String),
+      number: (l$number as int?),
+      season: l$season == null
+          ? null
+          : Query$GetSection$section$$ShowListSection$groups$episodes$season.fromJson(
+              (l$season as Map<String, dynamic>),
+            ),
+      contributors: (l$contributors as List<dynamic>)
+          .map(
+            (e) =>
+                Query$GetSection$section$$ShowListSection$groups$episodes$contributors.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+    );
+  }
+
+  final String id;
+
+  final bool locked;
+
+  final String? overrideUrl;
+
+  final String $__typename;
+
+  final String title;
+
+  final int duration;
+
+  final int? progress;
+
+  final String? image;
+
+  final String publishDate;
+
+  final int? number;
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$season?
+  season;
+
+  final List<
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+  >
+  contributors;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$locked = locked;
+    _resultData['locked'] = l$locked;
+    final l$overrideUrl = overrideUrl;
+    _resultData['overrideUrl'] = l$overrideUrl;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$duration = duration;
+    _resultData['duration'] = l$duration;
+    final l$progress = progress;
+    _resultData['progress'] = l$progress;
+    final l$image = image;
+    _resultData['image'] = l$image;
+    final l$publishDate = publishDate;
+    _resultData['publishDate'] = l$publishDate;
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$season = season;
+    _resultData['season'] = l$season?.toJson();
+    final l$contributors = contributors;
+    _resultData['contributors'] = l$contributors
+        .map((e) => e.toJson())
+        .toList();
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$locked = locked;
+    final l$overrideUrl = overrideUrl;
+    final l$$__typename = $__typename;
+    final l$title = title;
+    final l$duration = duration;
+    final l$progress = progress;
+    final l$image = image;
+    final l$publishDate = publishDate;
+    final l$number = number;
+    final l$season = season;
+    final l$contributors = contributors;
+    return Object.hashAll([
+      l$id,
+      l$locked,
+      l$overrideUrl,
+      l$$__typename,
+      l$title,
+      l$duration,
+      l$progress,
+      l$image,
+      l$publishDate,
+      l$number,
+      l$season,
+      Object.hashAll(l$contributors.map((v) => v)),
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetSection$section$$ShowListSection$groups$episodes ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$locked = locked;
+    final lOther$locked = other.locked;
+    if (l$locked != lOther$locked) {
+      return false;
+    }
+    final l$overrideUrl = overrideUrl;
+    final lOther$overrideUrl = other.overrideUrl;
+    if (l$overrideUrl != lOther$overrideUrl) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$duration = duration;
+    final lOther$duration = other.duration;
+    if (l$duration != lOther$duration) {
+      return false;
+    }
+    final l$progress = progress;
+    final lOther$progress = other.progress;
+    if (l$progress != lOther$progress) {
+      return false;
+    }
+    final l$image = image;
+    final lOther$image = other.image;
+    if (l$image != lOther$image) {
+      return false;
+    }
+    final l$publishDate = publishDate;
+    final lOther$publishDate = other.publishDate;
+    if (l$publishDate != lOther$publishDate) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$season = season;
+    final lOther$season = other.season;
+    if (l$season != lOther$season) {
+      return false;
+    }
+    final l$contributors = contributors;
+    final lOther$contributors = other.contributors;
+    if (l$contributors.length != lOther$contributors.length) {
+      return false;
+    }
+    for (int i = 0; i < l$contributors.length; i++) {
+      final l$contributors$entry = l$contributors[i];
+      final lOther$contributors$entry = lOther$contributors[i];
+      if (l$contributors$entry != lOther$contributors$entry) {
+        return false;
+      }
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups$episodes
+    on Query$GetSection$section$$ShowListSection$groups$episodes {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes<
+    Query$GetSection$section$$ShowListSection$groups$episodes
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes<
+  TRes
+> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes(
+    Query$GetSection$section$$ShowListSection$groups$episodes instance,
+    TRes Function(Query$GetSection$section$$ShowListSection$groups$episodes)
+    then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes;
+
+  TRes call({
+    String? id,
+    bool? locked,
+    String? overrideUrl,
+    String? $__typename,
+    String? title,
+    int? duration,
+    int? progress,
+    String? image,
+    String? publishDate,
+    int? number,
+    Query$GetSection$section$$ShowListSection$groups$episodes$season? season,
+    List<
+      Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    >?
+    contributors,
+  });
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+    TRes
+  >
+  get season;
+  TRes contributors(
+    Iterable<
+      Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    >
+    Function(
+      Iterable<
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+          Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes<
+          TRes
+        > {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes _instance;
+
+  final TRes Function(Query$GetSection$section$$ShowListSection$groups$episodes)
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? locked = _undefined,
+    Object? overrideUrl = _undefined,
+    Object? $__typename = _undefined,
+    Object? title = _undefined,
+    Object? duration = _undefined,
+    Object? progress = _undefined,
+    Object? image = _undefined,
+    Object? publishDate = _undefined,
+    Object? number = _undefined,
+    Object? season = _undefined,
+    Object? contributors = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection$groups$episodes(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      locked: locked == _undefined || locked == null
+          ? _instance.locked
+          : (locked as bool),
+      overrideUrl: overrideUrl == _undefined
+          ? _instance.overrideUrl
+          : (overrideUrl as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      duration: duration == _undefined || duration == null
+          ? _instance.duration
+          : (duration as int),
+      progress: progress == _undefined
+          ? _instance.progress
+          : (progress as int?),
+      image: image == _undefined ? _instance.image : (image as String?),
+      publishDate: publishDate == _undefined || publishDate == null
+          ? _instance.publishDate
+          : (publishDate as String),
+      number: number == _undefined ? _instance.number : (number as int?),
+      season: season == _undefined
+          ? _instance.season
+          : (season
+                as Query$GetSection$section$$ShowListSection$groups$episodes$season?),
+      contributors: contributors == _undefined || contributors == null
+          ? _instance.contributors
+          : (contributors
+                as List<
+                  Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+                >),
+    ),
+  );
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+    TRes
+  >
+  get season {
+    final local$season = _instance.season;
+    return local$season == null
+        ? CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season.stub(
+            _then(_instance),
+          )
+        : CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season(
+            local$season,
+            (e) => call(season: e),
+          );
+  }
+
+  TRes contributors(
+    Iterable<
+      Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    >
+    Function(
+      Iterable<
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+          Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    contributors: _fn(
+      _instance.contributors.map(
+        (e) =>
+            CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? id,
+    bool? locked,
+    String? overrideUrl,
+    String? $__typename,
+    String? title,
+    int? duration,
+    int? progress,
+    String? image,
+    String? publishDate,
+    int? number,
+    Query$GetSection$section$$ShowListSection$groups$episodes$season? season,
+    List<
+      Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    >?
+    contributors,
+  }) => _res;
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+    TRes
+  >
+  get season =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season.stub(
+        _res,
+      );
+
+  contributors(_fn) => _res;
+}
+
+class Query$GetSection$section$$ShowListSection$groups$episodes$season
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$season,
+        Fragment$EpisodeThumbnail$season {
+  Query$GetSection$section$$ShowListSection$groups$episodes$season({
+    required this.number,
+    required this.$show,
+    this.$__typename = 'Season',
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups$episodes$season.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$number = json['number'];
+    final l$$show = json['show'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ShowListSection$groups$episodes$season(
+      number: (l$number as int),
+      $show:
+          Query$GetSection$section$$ShowListSection$groups$episodes$season$show.fromJson(
+            (l$$show as Map<String, dynamic>),
+          ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int number;
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$season$show
+  $show;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$$show = $show;
+    _resultData['show'] = l$$show.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$number = number;
+    final l$$show = $show;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$number, l$$show, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$GetSection$section$$ShowListSection$groups$episodes$season ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$$show = $show;
+    final lOther$$show = other.$show;
+    if (l$$show != lOther$$show) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups$episodes$season
+    on Query$GetSection$section$$ShowListSection$groups$episodes$season {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+    Query$GetSection$section$$ShowListSection$groups$episodes$season
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+  TRes
+> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season(
+    Query$GetSection$section$$ShowListSection$groups$episodes$season instance,
+    TRes Function(
+      Query$GetSection$section$$ShowListSection$groups$episodes$season,
+    )
+    then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season;
+
+  TRes call({
+    int? number,
+    Query$GetSection$section$$ShowListSection$groups$episodes$season$show?
+    $show,
+    String? $__typename,
+  });
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show;
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+          TRes
+        > {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$season
+  _instance;
+
+  final TRes Function(
+    Query$GetSection$section$$ShowListSection$groups$episodes$season,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? number = _undefined,
+    Object? $show = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection$groups$episodes$season(
+      number: number == _undefined || number == null
+          ? _instance.number
+          : (number as int),
+      $show: $show == _undefined || $show == null
+          ? _instance.$show
+          : ($show
+                as Query$GetSection$section$$ShowListSection$groups$episodes$season$show),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show {
+    final local$$show = _instance.$show;
+    return CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+      local$$show,
+      (e) => call($show: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    int? number,
+    Query$GetSection$section$$ShowListSection$groups$episodes$season$show?
+    $show,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show.stub(
+        _res,
+      );
+}
+
+class Query$GetSection$section$$ShowListSection$groups$episodes$season$show
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$season$show,
+        Fragment$EpisodeThumbnail$season$show {
+  Query$GetSection$section$$ShowListSection$groups$episodes$season$show({
+    required this.title,
+    this.$__typename = 'Show',
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups$episodes$season$show.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$title = json['title'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+      title: (l$title as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String title;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$title = title;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$title, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$GetSection$section$$ShowListSection$groups$episodes$season$show ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups$episodes$season$show
+    on Query$GetSection$section$$ShowListSection$groups$episodes$season$show {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+    Query$GetSection$section$$ShowListSection$groups$episodes$season$show
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+  TRes
+> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+    Query$GetSection$section$$ShowListSection$groups$episodes$season$show
+    instance,
+    TRes Function(
+      Query$GetSection$section$$ShowListSection$groups$episodes$season$show,
+    )
+    then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season$show;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season$show;
+
+  TRes call({String? title, String? $__typename});
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+          TRes
+        > {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$season$show
+  _instance;
+
+  final TRes Function(
+    Query$GetSection$section$$ShowListSection$groups$episodes$season$show,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? title = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+          title: title == _undefined || title == null
+              ? _instance.title
+              : (title as String),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$season$show<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$season$show(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? title, String? $__typename}) => _res;
+}
+
+class Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$contributors,
+        Fragment$EpisodeVoices$contributors {
+  Query$GetSection$section$$ShowListSection$groups$episodes$contributors({
+    required this.person,
+    required this.contributionTypes,
+    this.$__typename = 'Contributor',
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups$episodes$contributors.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$person = json['person'];
+    final l$contributionTypes = json['contributionTypes'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+      person:
+          Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person.fromJson(
+            (l$person as Map<String, dynamic>),
+          ),
+      contributionTypes: (l$contributionTypes as List<dynamic>)
+          .map((e) => fromJson$Enum$ContributionTypeCode((e as String)))
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person
+  person;
+
+  final List<Enum$ContributionTypeCode> contributionTypes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$person = person;
+    _resultData['person'] = l$person.toJson();
+    final l$contributionTypes = contributionTypes;
+    _resultData['contributionTypes'] = l$contributionTypes
+        .map((e) => toJson$Enum$ContributionTypeCode(e))
+        .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$person = person;
+    final l$contributionTypes = contributionTypes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$person,
+      Object.hashAll(l$contributionTypes.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$GetSection$section$$ShowListSection$groups$episodes$contributors ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$person = person;
+    final lOther$person = other.person;
+    if (l$person != lOther$person) {
+      return false;
+    }
+    final l$contributionTypes = contributionTypes;
+    final lOther$contributionTypes = other.contributionTypes;
+    if (l$contributionTypes.length != lOther$contributionTypes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$contributionTypes.length; i++) {
+      final l$contributionTypes$entry = l$contributionTypes[i];
+      final lOther$contributionTypes$entry = lOther$contributionTypes[i];
+      if (l$contributionTypes$entry != lOther$contributionTypes$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    on Query$GetSection$section$$ShowListSection$groups$episodes$contributors {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+  TRes
+> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+    instance,
+    TRes Function(
+      Query$GetSection$section$$ShowListSection$groups$episodes$contributors,
+    )
+    then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors;
+
+  TRes call({
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person?
+    person,
+    List<Enum$ContributionTypeCode>? contributionTypes,
+    String? $__typename,
+  });
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person;
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+          TRes
+        > {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$contributors
+  _instance;
+
+  final TRes Function(
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? person = _undefined,
+    Object? contributionTypes = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+      person: person == _undefined || person == null
+          ? _instance.person
+          : (person
+                as Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person),
+      contributionTypes:
+          contributionTypes == _undefined || contributionTypes == null
+          ? _instance.contributionTypes
+          : (contributionTypes as List<Enum$ContributionTypeCode>),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person {
+    final local$person = _instance.person;
+    return CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+      local$person,
+      (e) => call(person: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person?
+    person,
+    List<Enum$ContributionTypeCode>? contributionTypes,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person.stub(
+        _res,
+      );
+}
+
+class Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person
+    implements
+        Fragment$Section$$ShowListSection$groups$episodes$contributors$person,
+        Fragment$EpisodeVoices$contributors$person {
+  Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person({
+    required this.name,
+    this.$__typename = 'Person',
+  });
+
+  factory Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$name = json['name'];
+    final l$$__typename = json['__typename'];
+    return Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+      name: (l$name as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String name;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$name = name;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$name, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person
+    on Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person {
+  CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person
+  >
+  get copyWith =>
+      CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+  TRes
+> {
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person
+    instance,
+    TRes Function(
+      Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person,
+    )
+    then,
+  ) = _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person;
+
+  factory CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person;
+
+  TRes call({String? name, String? $__typename});
+}
+
+class _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+          TRes
+        > {
+  _CopyWithImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person
+  _instance;
+
+  final TRes Function(
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? name = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+  TRes
+>
+    implements
+        CopyWith$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$GetSection$section$$ShowListSection$groups$episodes$contributors$person(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? name, String? $__typename}) => _res;
 }
 
 class Query$GetSection$section$$AchievementSection

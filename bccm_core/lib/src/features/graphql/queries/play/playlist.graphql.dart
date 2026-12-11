@@ -322,6 +322,51 @@ const documentNodeQueryGetPlaylistPage = DocumentNode(
                   selectionSet: null,
                 ),
                 FieldNode(
+                  name: NameNode(value: 'canEdit'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'owner'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FieldNode(
+                        name: NameNode(value: 'id'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'displayName'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'avatar'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
                   name: NameNode(value: 'page'),
                   alias: null,
                   arguments: [],
@@ -478,6 +523,7 @@ const documentNodeQueryGetPlaylistPage = DocumentNode(
     fragmentDefinitionNavigatableShort,
     fragmentDefinitionNavigatableEpisode,
     fragmentDefinitionNavigatableShow,
+    fragmentDefinitionEpisodeVoices,
     fragmentDefinitionEpisodeThumbnail,
     fragmentDefinitionGridSection,
     fragmentDefinitionGridSectionItem,
@@ -639,16 +685,26 @@ class Query$GetPlaylistPage$Widget
 class Query$GetPlaylistPage$playlist {
   Query$GetPlaylistPage$playlist({
     required this.id,
+    required this.canEdit,
+    this.owner,
     required this.page,
     this.$__typename = 'Playlist',
   });
 
   factory Query$GetPlaylistPage$playlist.fromJson(Map<String, dynamic> json) {
     final l$id = json['id'];
+    final l$canEdit = json['canEdit'];
+    final l$owner = json['owner'];
     final l$page = json['page'];
     final l$$__typename = json['__typename'];
     return Query$GetPlaylistPage$playlist(
       id: (l$id as String),
+      canEdit: (l$canEdit as bool),
+      owner: l$owner == null
+          ? null
+          : Query$GetPlaylistPage$playlist$owner.fromJson(
+              (l$owner as Map<String, dynamic>),
+            ),
       page: Query$GetPlaylistPage$playlist$page.fromJson(
         (l$page as Map<String, dynamic>),
       ),
@@ -658,6 +714,10 @@ class Query$GetPlaylistPage$playlist {
 
   final String id;
 
+  final bool canEdit;
+
+  final Query$GetPlaylistPage$playlist$owner? owner;
+
   final Query$GetPlaylistPage$playlist$page page;
 
   final String $__typename;
@@ -666,6 +726,10 @@ class Query$GetPlaylistPage$playlist {
     final _resultData = <String, dynamic>{};
     final l$id = id;
     _resultData['id'] = l$id;
+    final l$canEdit = canEdit;
+    _resultData['canEdit'] = l$canEdit;
+    final l$owner = owner;
+    _resultData['owner'] = l$owner?.toJson();
     final l$page = page;
     _resultData['page'] = l$page.toJson();
     final l$$__typename = $__typename;
@@ -676,9 +740,11 @@ class Query$GetPlaylistPage$playlist {
   @override
   int get hashCode {
     final l$id = id;
+    final l$canEdit = canEdit;
+    final l$owner = owner;
     final l$page = page;
     final l$$__typename = $__typename;
-    return Object.hashAll([l$id, l$page, l$$__typename]);
+    return Object.hashAll([l$id, l$canEdit, l$owner, l$page, l$$__typename]);
   }
 
   @override
@@ -693,6 +759,16 @@ class Query$GetPlaylistPage$playlist {
     final l$id = id;
     final lOther$id = other.id;
     if (l$id != lOther$id) {
+      return false;
+    }
+    final l$canEdit = canEdit;
+    final lOther$canEdit = other.canEdit;
+    if (l$canEdit != lOther$canEdit) {
+      return false;
+    }
+    final l$owner = owner;
+    final lOther$owner = other.owner;
+    if (l$owner != lOther$owner) {
       return false;
     }
     final l$page = page;
@@ -726,9 +802,12 @@ abstract class CopyWith$Query$GetPlaylistPage$playlist<TRes> {
 
   TRes call({
     String? id,
+    bool? canEdit,
+    Query$GetPlaylistPage$playlist$owner? owner,
     Query$GetPlaylistPage$playlist$page? page,
     String? $__typename,
   });
+  CopyWith$Query$GetPlaylistPage$playlist$owner<TRes> get owner;
   CopyWith$Query$GetPlaylistPage$playlist$page<TRes> get page;
 }
 
@@ -744,11 +823,19 @@ class _CopyWithImpl$Query$GetPlaylistPage$playlist<TRes>
 
   TRes call({
     Object? id = _undefined,
+    Object? canEdit = _undefined,
+    Object? owner = _undefined,
     Object? page = _undefined,
     Object? $__typename = _undefined,
   }) => _then(
     Query$GetPlaylistPage$playlist(
       id: id == _undefined || id == null ? _instance.id : (id as String),
+      canEdit: canEdit == _undefined || canEdit == null
+          ? _instance.canEdit
+          : (canEdit as bool),
+      owner: owner == _undefined
+          ? _instance.owner
+          : (owner as Query$GetPlaylistPage$playlist$owner?),
       page: page == _undefined || page == null
           ? _instance.page
           : (page as Query$GetPlaylistPage$playlist$page),
@@ -757,6 +844,16 @@ class _CopyWithImpl$Query$GetPlaylistPage$playlist<TRes>
           : ($__typename as String),
     ),
   );
+
+  CopyWith$Query$GetPlaylistPage$playlist$owner<TRes> get owner {
+    final local$owner = _instance.owner;
+    return local$owner == null
+        ? CopyWith$Query$GetPlaylistPage$playlist$owner.stub(_then(_instance))
+        : CopyWith$Query$GetPlaylistPage$playlist$owner(
+            local$owner,
+            (e) => call(owner: e),
+          );
+  }
 
   CopyWith$Query$GetPlaylistPage$playlist$page<TRes> get page {
     final local$page = _instance.page;
@@ -775,12 +872,174 @@ class _CopyWithStubImpl$Query$GetPlaylistPage$playlist<TRes>
 
   call({
     String? id,
+    bool? canEdit,
+    Query$GetPlaylistPage$playlist$owner? owner,
     Query$GetPlaylistPage$playlist$page? page,
     String? $__typename,
   }) => _res;
 
+  CopyWith$Query$GetPlaylistPage$playlist$owner<TRes> get owner =>
+      CopyWith$Query$GetPlaylistPage$playlist$owner.stub(_res);
+
   CopyWith$Query$GetPlaylistPage$playlist$page<TRes> get page =>
       CopyWith$Query$GetPlaylistPage$playlist$page.stub(_res);
+}
+
+class Query$GetPlaylistPage$playlist$owner {
+  Query$GetPlaylistPage$playlist$owner({
+    this.id,
+    required this.displayName,
+    this.avatar,
+    this.$__typename = 'PlaylistOwner',
+  });
+
+  factory Query$GetPlaylistPage$playlist$owner.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$displayName = json['displayName'];
+    final l$avatar = json['avatar'];
+    final l$$__typename = json['__typename'];
+    return Query$GetPlaylistPage$playlist$owner(
+      id: (l$id as String?),
+      displayName: (l$displayName as String),
+      avatar: (l$avatar as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String? id;
+
+  final String displayName;
+
+  final String? avatar;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$displayName = displayName;
+    _resultData['displayName'] = l$displayName;
+    final l$avatar = avatar;
+    _resultData['avatar'] = l$avatar;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$displayName = displayName;
+    final l$avatar = avatar;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$displayName, l$avatar, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GetPlaylistPage$playlist$owner ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$displayName = displayName;
+    final lOther$displayName = other.displayName;
+    if (l$displayName != lOther$displayName) {
+      return false;
+    }
+    final l$avatar = avatar;
+    final lOther$avatar = other.avatar;
+    if (l$avatar != lOther$avatar) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$GetPlaylistPage$playlist$owner
+    on Query$GetPlaylistPage$playlist$owner {
+  CopyWith$Query$GetPlaylistPage$playlist$owner<
+    Query$GetPlaylistPage$playlist$owner
+  >
+  get copyWith => CopyWith$Query$GetPlaylistPage$playlist$owner(this, (i) => i);
+}
+
+abstract class CopyWith$Query$GetPlaylistPage$playlist$owner<TRes> {
+  factory CopyWith$Query$GetPlaylistPage$playlist$owner(
+    Query$GetPlaylistPage$playlist$owner instance,
+    TRes Function(Query$GetPlaylistPage$playlist$owner) then,
+  ) = _CopyWithImpl$Query$GetPlaylistPage$playlist$owner;
+
+  factory CopyWith$Query$GetPlaylistPage$playlist$owner.stub(TRes res) =
+      _CopyWithStubImpl$Query$GetPlaylistPage$playlist$owner;
+
+  TRes call({
+    String? id,
+    String? displayName,
+    String? avatar,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Query$GetPlaylistPage$playlist$owner<TRes>
+    implements CopyWith$Query$GetPlaylistPage$playlist$owner<TRes> {
+  _CopyWithImpl$Query$GetPlaylistPage$playlist$owner(
+    this._instance,
+    this._then,
+  );
+
+  final Query$GetPlaylistPage$playlist$owner _instance;
+
+  final TRes Function(Query$GetPlaylistPage$playlist$owner) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? displayName = _undefined,
+    Object? avatar = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$GetPlaylistPage$playlist$owner(
+      id: id == _undefined ? _instance.id : (id as String?),
+      displayName: displayName == _undefined || displayName == null
+          ? _instance.displayName
+          : (displayName as String),
+      avatar: avatar == _undefined ? _instance.avatar : (avatar as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$GetPlaylistPage$playlist$owner<TRes>
+    implements CopyWith$Query$GetPlaylistPage$playlist$owner<TRes> {
+  _CopyWithStubImpl$Query$GetPlaylistPage$playlist$owner(this._res);
+
+  TRes _res;
+
+  call({
+    String? id,
+    String? displayName,
+    String? avatar,
+    String? $__typename,
+  }) => _res;
 }
 
 class Query$GetPlaylistPage$playlist$page {

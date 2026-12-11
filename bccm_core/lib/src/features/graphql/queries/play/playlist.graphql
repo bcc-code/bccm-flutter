@@ -1,6 +1,12 @@
 query GetPlaylistPage($id: ID!, $first: Int, $offset: Int) {
   playlist(id: $id) {
     id
+    canEdit
+    owner {
+      id
+      displayName
+      avatar
+    }
     page {
       id
       code

@@ -32,12 +32,7 @@ fragment ItemSectionItem on SectionItem {
     ...NavigatableEpisode
     ...NavigatableShow
     ... on Episode {
-      contributors {
-        person {
-          name
-        }
-        contributionTypes
-      }
+      ...EpisodeVoices
       description
       ...EpisodeThumbnail
     }
@@ -67,6 +62,14 @@ fragment EpisodeThumbnail on Episode {
   }
 }
 
+fragment EpisodeVoices on Episode {
+  contributors {
+    person {
+      name
+    }
+    contributionTypes
+  }
+}
 fragment NavigatablePerson on Person {
   id
 }
@@ -250,6 +253,22 @@ fragment Section on Section {
   ... on PageDetailsSection {
     title
     description
+    headerImageStyle
+    details
+  }
+  ... on ShowListSection {
+    groups {
+      season {
+        id
+        title
+        number
+      }
+      episodes {
+        ...NavigatableEpisode
+        ...EpisodeThumbnail
+        ...EpisodeVoices
+      }
+    }
   }
   ... on AchievementSection {
     source

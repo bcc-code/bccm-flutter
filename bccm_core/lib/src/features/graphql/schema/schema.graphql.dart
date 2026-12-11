@@ -463,6 +463,9 @@ enum Enum$ImageStyle {
   poster,
   featured,
   $default,
+  avatar,
+  squareCover,
+  wideCover,
   $unknown;
 
   factory Enum$ImageStyle.fromJson(String value) =>
@@ -479,6 +482,12 @@ String toJson$Enum$ImageStyle(Enum$ImageStyle e) {
       return r'featured';
     case Enum$ImageStyle.$default:
       return r'default';
+    case Enum$ImageStyle.avatar:
+      return r'avatar';
+    case Enum$ImageStyle.squareCover:
+      return r'squareCover';
+    case Enum$ImageStyle.wideCover:
+      return r'wideCover';
     case Enum$ImageStyle.$unknown:
       return r'$unknown';
   }
@@ -492,6 +501,12 @@ Enum$ImageStyle fromJson$Enum$ImageStyle(String value) {
       return Enum$ImageStyle.featured;
     case r'default':
       return Enum$ImageStyle.$default;
+    case r'avatar':
+      return Enum$ImageStyle.avatar;
+    case r'squareCover':
+      return Enum$ImageStyle.squareCover;
+    case r'wideCover':
+      return Enum$ImageStyle.wideCover;
     default:
       return Enum$ImageStyle.$unknown;
   }
@@ -784,6 +799,7 @@ const possibleTypesMap = <String, Set<String>>{
     'PageDetailsSection',
     'ActionsSection',
     'CalendarEntriesSection',
+    'ShowListSection',
   },
   'ItemSection': {
     'PosterSection',

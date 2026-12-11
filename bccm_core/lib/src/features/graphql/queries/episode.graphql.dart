@@ -11729,6 +11729,7 @@ const documentNodeQueryFetchEpisode = DocumentNode(
     fragmentDefinitionNavigatableShort,
     fragmentDefinitionNavigatableEpisode,
     fragmentDefinitionNavigatableShow,
+    fragmentDefinitionEpisodeVoices,
   ],
 );
 Query$FetchEpisode _parserFn$Query$FetchEpisode(Map<String, dynamic> data) =>
