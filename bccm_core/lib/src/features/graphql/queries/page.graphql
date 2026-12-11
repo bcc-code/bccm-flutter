@@ -256,6 +256,22 @@ fragment Section on Section {
     headerImageStyle
     details
   }
+  ... on CalendarEntriesSection {
+    groups {
+      entry {
+        __typename
+        id
+        title
+        start
+        end
+      }
+      episodes {
+        ...NavigatableEpisode
+        ...EpisodeThumbnail
+        ...EpisodeVoices
+      }
+    }
+  }
   ... on ShowListSection {
     groups {
       season {

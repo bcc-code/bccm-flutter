@@ -21580,6 +21580,9 @@ class Fragment$Section {
       case "PageDetailsSection":
         return Fragment$Section$$PageDetailsSection.fromJson(json);
 
+      case "CalendarEntriesSection":
+        return Fragment$Section$$CalendarEntriesSection.fromJson(json);
+
       case "ShowListSection":
         return Fragment$Section$$ShowListSection.fromJson(json);
 
@@ -21591,9 +21594,6 @@ class Fragment$Section {
 
       case "ActionsSection":
         return Fragment$Section$$ActionsSection.fromJson(json);
-
-      case "CalendarEntriesSection":
-        return Fragment$Section$$CalendarEntriesSection.fromJson(json);
 
       default:
         final l$id = json['id'];
@@ -21693,13 +21693,13 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
     required _T Function(Fragment$Section$$MessageSection) messageSection,
     required _T Function(Fragment$Section$$PageDetailsSection)
     pageDetailsSection,
+    required _T Function(Fragment$Section$$CalendarEntriesSection)
+    calendarEntriesSection,
     required _T Function(Fragment$Section$$ShowListSection) showListSection,
     required _T Function(Fragment$Section$$AchievementSection)
     achievementSection,
     required _T Function(Fragment$Section$$LiveSection) liveSection,
     required _T Function(Fragment$Section$$ActionsSection) actionsSection,
-    required _T Function(Fragment$Section$$CalendarEntriesSection)
-    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -21748,6 +21748,11 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
       case "PageDetailsSection":
         return pageDetailsSection(this as Fragment$Section$$PageDetailsSection);
 
+      case "CalendarEntriesSection":
+        return calendarEntriesSection(
+          this as Fragment$Section$$CalendarEntriesSection,
+        );
+
       case "ShowListSection":
         return showListSection(this as Fragment$Section$$ShowListSection);
 
@@ -21759,11 +21764,6 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
 
       case "ActionsSection":
         return actionsSection(this as Fragment$Section$$ActionsSection);
-
-      case "CalendarEntriesSection":
-        return calendarEntriesSection(
-          this as Fragment$Section$$CalendarEntriesSection,
-        );
 
       default:
         return orElse();
@@ -21786,12 +21786,12 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
     _T Function(Fragment$Section$$WebSection)? webSection,
     _T Function(Fragment$Section$$MessageSection)? messageSection,
     _T Function(Fragment$Section$$PageDetailsSection)? pageDetailsSection,
+    _T Function(Fragment$Section$$CalendarEntriesSection)?
+    calendarEntriesSection,
     _T Function(Fragment$Section$$ShowListSection)? showListSection,
     _T Function(Fragment$Section$$AchievementSection)? achievementSection,
     _T Function(Fragment$Section$$LiveSection)? liveSection,
     _T Function(Fragment$Section$$ActionsSection)? actionsSection,
-    _T Function(Fragment$Section$$CalendarEntriesSection)?
-    calendarEntriesSection,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -21904,6 +21904,15 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
           return orElse();
         }
 
+      case "CalendarEntriesSection":
+        if (calendarEntriesSection != null) {
+          return calendarEntriesSection(
+            this as Fragment$Section$$CalendarEntriesSection,
+          );
+        } else {
+          return orElse();
+        }
+
       case "ShowListSection":
         if (showListSection != null) {
           return showListSection(this as Fragment$Section$$ShowListSection);
@@ -21930,15 +21939,6 @@ extension UtilityExtension$Fragment$Section on Fragment$Section {
       case "ActionsSection":
         if (actionsSection != null) {
           return actionsSection(this as Fragment$Section$$ActionsSection);
-        } else {
-          return orElse();
-        }
-
-      case "CalendarEntriesSection":
-        if (calendarEntriesSection != null) {
-          return calendarEntriesSection(
-            this as Fragment$Section$$CalendarEntriesSection,
-          );
         } else {
           return orElse();
         }
@@ -23100,6 +23100,117 @@ const fragmentDefinitionSection = FragmentDefinitionNode(
               arguments: [],
               directives: [],
               selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: '__typename'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+          ],
+        ),
+      ),
+      InlineFragmentNode(
+        typeCondition: TypeConditionNode(
+          on: NamedTypeNode(
+            name: NameNode(value: 'CalendarEntriesSection'),
+            isNonNull: false,
+          ),
+        ),
+        directives: [],
+        selectionSet: SelectionSetNode(
+          selections: [
+            FieldNode(
+              name: NameNode(value: 'groups'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: SelectionSetNode(
+                selections: [
+                  FieldNode(
+                    name: NameNode(value: 'entry'),
+                    alias: null,
+                    arguments: [],
+                    directives: [],
+                    selectionSet: SelectionSetNode(
+                      selections: [
+                        FieldNode(
+                          name: NameNode(value: '__typename'),
+                          alias: null,
+                          arguments: [],
+                          directives: [],
+                          selectionSet: null,
+                        ),
+                        FieldNode(
+                          name: NameNode(value: 'id'),
+                          alias: null,
+                          arguments: [],
+                          directives: [],
+                          selectionSet: null,
+                        ),
+                        FieldNode(
+                          name: NameNode(value: 'title'),
+                          alias: null,
+                          arguments: [],
+                          directives: [],
+                          selectionSet: null,
+                        ),
+                        FieldNode(
+                          name: NameNode(value: 'start'),
+                          alias: null,
+                          arguments: [],
+                          directives: [],
+                          selectionSet: null,
+                        ),
+                        FieldNode(
+                          name: NameNode(value: 'end'),
+                          alias: null,
+                          arguments: [],
+                          directives: [],
+                          selectionSet: null,
+                        ),
+                      ],
+                    ),
+                  ),
+                  FieldNode(
+                    name: NameNode(value: 'episodes'),
+                    alias: null,
+                    arguments: [],
+                    directives: [],
+                    selectionSet: SelectionSetNode(
+                      selections: [
+                        FragmentSpreadNode(
+                          name: NameNode(value: 'NavigatableEpisode'),
+                          directives: [],
+                        ),
+                        FragmentSpreadNode(
+                          name: NameNode(value: 'EpisodeThumbnail'),
+                          directives: [],
+                        ),
+                        FragmentSpreadNode(
+                          name: NameNode(value: 'EpisodeVoices'),
+                          directives: [],
+                        ),
+                        FieldNode(
+                          name: NameNode(value: '__typename'),
+                          alias: null,
+                          arguments: [],
+                          directives: [],
+                          selectionSet: null,
+                        ),
+                      ],
+                    ),
+                  ),
+                  FieldNode(
+                    name: NameNode(value: '__typename'),
+                    alias: null,
+                    arguments: [],
+                    directives: [],
+                    selectionSet: null,
+                  ),
+                ],
+              ),
             ),
             FieldNode(
               name: NameNode(value: '__typename'),
@@ -66370,6 +66481,2735 @@ class _CopyWithStubImpl$Fragment$Section$$PageDetailsSection<TRes>
   }) => _res;
 }
 
+class Fragment$Section$$CalendarEntriesSection implements Fragment$Section {
+  Fragment$Section$$CalendarEntriesSection({
+    required this.groups,
+    this.$__typename = 'CalendarEntriesSection',
+    required this.id,
+    this.title,
+    this.description,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$groups = json['groups'];
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$description = json['description'];
+    return Fragment$Section$$CalendarEntriesSection(
+      groups: (l$groups as List<dynamic>)
+          .map(
+            (e) => Fragment$Section$$CalendarEntriesSection$groups.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String?),
+      description: (l$description as String?),
+    );
+  }
+
+  final List<Fragment$Section$$CalendarEntriesSection$groups> groups;
+
+  final String $__typename;
+
+  final String id;
+
+  final String? title;
+
+  final String? description;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$groups = groups;
+    _resultData['groups'] = l$groups.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$description = description;
+    _resultData['description'] = l$description;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$groups = groups;
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$description = description;
+    return Object.hashAll([
+      Object.hashAll(l$groups.map((v) => v)),
+      l$$__typename,
+      l$id,
+      l$title,
+      l$description,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$CalendarEntriesSection ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$groups = groups;
+    final lOther$groups = other.groups;
+    if (l$groups.length != lOther$groups.length) {
+      return false;
+    }
+    for (int i = 0; i < l$groups.length; i++) {
+      final l$groups$entry = l$groups[i];
+      final lOther$groups$entry = lOther$groups[i];
+      if (l$groups$entry != lOther$groups$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$description = description;
+    final lOther$description = other.description;
+    if (l$description != lOther$description) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection
+    on Fragment$Section$$CalendarEntriesSection {
+  CopyWith$Fragment$Section$$CalendarEntriesSection<
+    Fragment$Section$$CalendarEntriesSection
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection(
+    Fragment$Section$$CalendarEntriesSection instance,
+    TRes Function(Fragment$Section$$CalendarEntriesSection) then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection;
+
+  TRes call({
+    List<Fragment$Section$$CalendarEntriesSection$groups>? groups,
+    String? $__typename,
+    String? id,
+    String? title,
+    String? description,
+  });
+  TRes groups(
+    Iterable<Fragment$Section$$CalendarEntriesSection$groups> Function(
+      Iterable<
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups<
+          Fragment$Section$$CalendarEntriesSection$groups
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection<TRes>
+    implements CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection _instance;
+
+  final TRes Function(Fragment$Section$$CalendarEntriesSection) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? groups = _undefined,
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? description = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection(
+      groups: groups == _undefined || groups == null
+          ? _instance.groups
+          : (groups as List<Fragment$Section$$CalendarEntriesSection$groups>),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined ? _instance.title : (title as String?),
+      description: description == _undefined
+          ? _instance.description
+          : (description as String?),
+    ),
+  );
+
+  TRes groups(
+    Iterable<Fragment$Section$$CalendarEntriesSection$groups> Function(
+      Iterable<
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups<
+          Fragment$Section$$CalendarEntriesSection$groups
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    groups: _fn(
+      _instance.groups.map(
+        (e) => CopyWith$Fragment$Section$$CalendarEntriesSection$groups(
+          e,
+          (i) => i,
+        ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection<TRes>
+    implements CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection(this._res);
+
+  TRes _res;
+
+  call({
+    List<Fragment$Section$$CalendarEntriesSection$groups>? groups,
+    String? $__typename,
+    String? id,
+    String? title,
+    String? description,
+  }) => _res;
+
+  groups(_fn) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups {
+  Fragment$Section$$CalendarEntriesSection$groups({
+    required this.entry,
+    required this.episodes,
+    this.$__typename = 'CalendarEntryGroup',
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$entry = json['entry'];
+    final l$episodes = json['episodes'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$CalendarEntriesSection$groups(
+      entry: Fragment$Section$$CalendarEntriesSection$groups$entry.fromJson(
+        (l$entry as Map<String, dynamic>),
+      ),
+      episodes: (l$episodes as List<dynamic>)
+          .map(
+            (e) =>
+                Fragment$Section$$CalendarEntriesSection$groups$episodes.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Fragment$Section$$CalendarEntriesSection$groups$entry entry;
+
+  final List<Fragment$Section$$CalendarEntriesSection$groups$episodes> episodes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$entry = entry;
+    _resultData['entry'] = l$entry.toJson();
+    final l$episodes = episodes;
+    _resultData['episodes'] = l$episodes.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$entry = entry;
+    final l$episodes = episodes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$entry,
+      Object.hashAll(l$episodes.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$CalendarEntriesSection$groups ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$entry = entry;
+    final lOther$entry = other.entry;
+    if (l$entry != lOther$entry) {
+      return false;
+    }
+    final l$episodes = episodes;
+    final lOther$episodes = other.episodes;
+    if (l$episodes.length != lOther$episodes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$episodes.length; i++) {
+      final l$episodes$entry = l$episodes[i];
+      final lOther$episodes$entry = lOther$episodes[i];
+      if (l$episodes$entry != lOther$episodes$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups
+    on Fragment$Section$$CalendarEntriesSection$groups {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups<
+    Fragment$Section$$CalendarEntriesSection$groups
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups<TRes> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups(
+    Fragment$Section$$CalendarEntriesSection$groups instance,
+    TRes Function(Fragment$Section$$CalendarEntriesSection$groups) then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups;
+
+  TRes call({
+    Fragment$Section$$CalendarEntriesSection$groups$entry? entry,
+    List<Fragment$Section$$CalendarEntriesSection$groups$episodes>? episodes,
+    String? $__typename,
+  });
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<TRes>
+  get entry;
+  TRes episodes(
+    Iterable<Fragment$Section$$CalendarEntriesSection$groups$episodes> Function(
+      Iterable<
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+          Fragment$Section$$CalendarEntriesSection$groups$episodes
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups<TRes>
+    implements CopyWith$Fragment$Section$$CalendarEntriesSection$groups<TRes> {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups _instance;
+
+  final TRes Function(Fragment$Section$$CalendarEntriesSection$groups) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? entry = _undefined,
+    Object? episodes = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups(
+      entry: entry == _undefined || entry == null
+          ? _instance.entry
+          : (entry as Fragment$Section$$CalendarEntriesSection$groups$entry),
+      episodes: episodes == _undefined || episodes == null
+          ? _instance.episodes
+          : (episodes
+                as List<
+                  Fragment$Section$$CalendarEntriesSection$groups$episodes
+                >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<TRes>
+  get entry {
+    final local$entry = _instance.entry;
+    return CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry(
+      local$entry,
+      (e) => call(entry: e),
+    );
+  }
+
+  TRes episodes(
+    Iterable<Fragment$Section$$CalendarEntriesSection$groups$episodes> Function(
+      Iterable<
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+          Fragment$Section$$CalendarEntriesSection$groups$episodes
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    episodes: _fn(
+      _instance.episodes.map(
+        (e) =>
+            CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups<TRes>
+    implements CopyWith$Fragment$Section$$CalendarEntriesSection$groups<TRes> {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups(this._res);
+
+  TRes _res;
+
+  call({
+    Fragment$Section$$CalendarEntriesSection$groups$entry? entry,
+    List<Fragment$Section$$CalendarEntriesSection$groups$episodes>? episodes,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<TRes>
+  get entry =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry.stub(_res);
+
+  episodes(_fn) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$entry {
+  Fragment$Section$$CalendarEntriesSection$groups$entry({
+    required this.$__typename,
+    required this.id,
+    required this.title,
+    required this.start,
+    required this.end,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$entry.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    switch (json["__typename"] as String) {
+      case "SimpleCalendarEntry":
+        return Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry.fromJson(
+          json,
+        );
+
+      case "EpisodeCalendarEntry":
+        return Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry.fromJson(
+          json,
+        );
+
+      case "SeasonCalendarEntry":
+        return Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry.fromJson(
+          json,
+        );
+
+      case "ShowCalendarEntry":
+        return Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry.fromJson(
+          json,
+        );
+
+      default:
+        final l$$__typename = json['__typename'];
+        final l$id = json['id'];
+        final l$title = json['title'];
+        final l$start = json['start'];
+        final l$end = json['end'];
+        return Fragment$Section$$CalendarEntriesSection$groups$entry(
+          $__typename: (l$$__typename as String),
+          id: (l$id as String),
+          title: (l$title as String),
+          start: (l$start as String),
+          end: (l$end as String),
+        );
+    }
+  }
+
+  final String $__typename;
+
+  final String id;
+
+  final String title;
+
+  final String start;
+
+  final String end;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$start = start;
+    _resultData['start'] = l$start;
+    final l$end = end;
+    _resultData['end'] = l$end;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$start = start;
+    final l$end = end;
+    return Object.hashAll([l$$__typename, l$id, l$title, l$start, l$end]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$CalendarEntriesSection$groups$entry ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$start = start;
+    final lOther$start = other.start;
+    if (l$start != lOther$start) {
+      return false;
+    }
+    final l$end = end;
+    final lOther$end = other.end;
+    if (l$end != lOther$end) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$entry
+    on Fragment$Section$$CalendarEntriesSection$groups$entry {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<
+    Fragment$Section$$CalendarEntriesSection$groups$entry
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry(
+        this,
+        (i) => i,
+      );
+
+  _T when<_T>({
+    required _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry,
+    )
+    simpleCalendarEntry,
+    required _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry,
+    )
+    episodeCalendarEntry,
+    required _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry,
+    )
+    seasonCalendarEntry,
+    required _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry,
+    )
+    showCalendarEntry,
+    required _T Function() orElse,
+  }) {
+    switch ($__typename) {
+      case "SimpleCalendarEntry":
+        return simpleCalendarEntry(
+          this
+              as Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry,
+        );
+
+      case "EpisodeCalendarEntry":
+        return episodeCalendarEntry(
+          this
+              as Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry,
+        );
+
+      case "SeasonCalendarEntry":
+        return seasonCalendarEntry(
+          this
+              as Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry,
+        );
+
+      case "ShowCalendarEntry":
+        return showCalendarEntry(
+          this
+              as Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry,
+        );
+
+      default:
+        return orElse();
+    }
+  }
+
+  _T maybeWhen<_T>({
+    _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry,
+    )?
+    simpleCalendarEntry,
+    _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry,
+    )?
+    episodeCalendarEntry,
+    _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry,
+    )?
+    seasonCalendarEntry,
+    _T Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry,
+    )?
+    showCalendarEntry,
+    required _T Function() orElse,
+  }) {
+    switch ($__typename) {
+      case "SimpleCalendarEntry":
+        if (simpleCalendarEntry != null) {
+          return simpleCalendarEntry(
+            this
+                as Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "EpisodeCalendarEntry":
+        if (episodeCalendarEntry != null) {
+          return episodeCalendarEntry(
+            this
+                as Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "SeasonCalendarEntry":
+        if (seasonCalendarEntry != null) {
+          return seasonCalendarEntry(
+            this
+                as Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "ShowCalendarEntry":
+        if (showCalendarEntry != null) {
+          return showCalendarEntry(
+            this
+                as Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry,
+          );
+        } else {
+          return orElse();
+        }
+
+      default:
+        return orElse();
+    }
+  }
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry(
+    Fragment$Section$$CalendarEntriesSection$groups$entry instance,
+    TRes Function(Fragment$Section$$CalendarEntriesSection$groups$entry) then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry;
+
+  TRes call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry<TRes>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<TRes> {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$entry _instance;
+
+  final TRes Function(Fragment$Section$$CalendarEntriesSection$groups$entry)
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? start = _undefined,
+    Object? end = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$entry(
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      start: start == _undefined || start == null
+          ? _instance.start
+          : (start as String),
+      end: end == _undefined || end == null ? _instance.end : (end as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry<TRes> {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  }) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry
+    implements Fragment$Section$$CalendarEntriesSection$groups$entry {
+  Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry({
+    this.$__typename = 'SimpleCalendarEntry',
+    required this.id,
+    required this.title,
+    required this.start,
+    required this.end,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$start = json['start'];
+    final l$end = json['end'];
+    return Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry(
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String),
+      start: (l$start as String),
+      end: (l$end as String),
+    );
+  }
+
+  final String $__typename;
+
+  final String id;
+
+  final String title;
+
+  final String start;
+
+  final String end;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$start = start;
+    _resultData['start'] = l$start;
+    final l$end = end;
+    _resultData['end'] = l$end;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$start = start;
+    final l$end = end;
+    return Object.hashAll([l$$__typename, l$id, l$title, l$start, l$end]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$start = start;
+    final lOther$start = other.start;
+    if (l$start != lOther$start) {
+      return false;
+    }
+    final l$end = end;
+    final lOther$end = other.end;
+    if (l$end != lOther$end) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry
+    on Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry<
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry;
+
+  TRes call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? start = _undefined,
+    Object? end = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry(
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      start: start == _undefined || start == null
+          ? _instance.start
+          : (start as String),
+      end: end == _undefined || end == null ? _instance.end : (end as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SimpleCalendarEntry(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  }) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry
+    implements Fragment$Section$$CalendarEntriesSection$groups$entry {
+  Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry({
+    this.$__typename = 'EpisodeCalendarEntry',
+    required this.id,
+    required this.title,
+    required this.start,
+    required this.end,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$start = json['start'];
+    final l$end = json['end'];
+    return Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry(
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String),
+      start: (l$start as String),
+      end: (l$end as String),
+    );
+  }
+
+  final String $__typename;
+
+  final String id;
+
+  final String title;
+
+  final String start;
+
+  final String end;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$start = start;
+    _resultData['start'] = l$start;
+    final l$end = end;
+    _resultData['end'] = l$end;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$start = start;
+    final l$end = end;
+    return Object.hashAll([l$$__typename, l$id, l$title, l$start, l$end]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$start = start;
+    final lOther$start = other.start;
+    if (l$start != lOther$start) {
+      return false;
+    }
+    final l$end = end;
+    final lOther$end = other.end;
+    if (l$end != lOther$end) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry
+    on Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry<
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry;
+
+  TRes call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? start = _undefined,
+    Object? end = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry(
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      start: start == _undefined || start == null
+          ? _instance.start
+          : (start as String),
+      end: end == _undefined || end == null ? _instance.end : (end as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$EpisodeCalendarEntry(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  }) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry
+    implements Fragment$Section$$CalendarEntriesSection$groups$entry {
+  Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry({
+    this.$__typename = 'SeasonCalendarEntry',
+    required this.id,
+    required this.title,
+    required this.start,
+    required this.end,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$start = json['start'];
+    final l$end = json['end'];
+    return Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry(
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String),
+      start: (l$start as String),
+      end: (l$end as String),
+    );
+  }
+
+  final String $__typename;
+
+  final String id;
+
+  final String title;
+
+  final String start;
+
+  final String end;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$start = start;
+    _resultData['start'] = l$start;
+    final l$end = end;
+    _resultData['end'] = l$end;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$start = start;
+    final l$end = end;
+    return Object.hashAll([l$$__typename, l$id, l$title, l$start, l$end]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$start = start;
+    final lOther$start = other.start;
+    if (l$start != lOther$start) {
+      return false;
+    }
+    final l$end = end;
+    final lOther$end = other.end;
+    if (l$end != lOther$end) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry
+    on Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry<
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry;
+
+  TRes call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? start = _undefined,
+    Object? end = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry(
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      start: start == _undefined || start == null
+          ? _instance.start
+          : (start as String),
+      end: end == _undefined || end == null ? _instance.end : (end as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$SeasonCalendarEntry(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  }) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry
+    implements Fragment$Section$$CalendarEntriesSection$groups$entry {
+  Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry({
+    this.$__typename = 'ShowCalendarEntry',
+    required this.id,
+    required this.title,
+    required this.start,
+    required this.end,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$$__typename = json['__typename'];
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$start = json['start'];
+    final l$end = json['end'];
+    return Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry(
+      $__typename: (l$$__typename as String),
+      id: (l$id as String),
+      title: (l$title as String),
+      start: (l$start as String),
+      end: (l$end as String),
+    );
+  }
+
+  final String $__typename;
+
+  final String id;
+
+  final String title;
+
+  final String start;
+
+  final String end;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$start = start;
+    _resultData['start'] = l$start;
+    final l$end = end;
+    _resultData['end'] = l$end;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$$__typename = $__typename;
+    final l$id = id;
+    final l$title = title;
+    final l$start = start;
+    final l$end = end;
+    return Object.hashAll([l$$__typename, l$id, l$title, l$start, l$end]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$start = start;
+    final lOther$start = other.start;
+    if (l$start != lOther$start) {
+      return false;
+    }
+    final l$end = end;
+    final lOther$end = other.end;
+    if (l$end != lOther$end) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry
+    on Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry<
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry;
+
+  TRes call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  });
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? $__typename = _undefined,
+    Object? id = _undefined,
+    Object? title = _undefined,
+    Object? start = _undefined,
+    Object? end = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry(
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      start: start == _undefined || start == null
+          ? _instance.start
+          : (start as String),
+      end: end == _undefined || end == null ? _instance.end : (end as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$entry$$ShowCalendarEntry(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? $__typename,
+    String? id,
+    String? title,
+    String? start,
+    String? end,
+  }) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$episodes
+    implements
+        Fragment$NavigatableEpisode,
+        Fragment$EpisodeThumbnail,
+        Fragment$EpisodeVoices {
+  Fragment$Section$$CalendarEntriesSection$groups$episodes({
+    required this.id,
+    required this.locked,
+    this.overrideUrl,
+    this.$__typename = 'Episode',
+    required this.title,
+    required this.duration,
+    this.progress,
+    this.image,
+    required this.publishDate,
+    this.number,
+    this.season,
+    required this.contributors,
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$episodes.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$locked = json['locked'];
+    final l$overrideUrl = json['overrideUrl'];
+    final l$$__typename = json['__typename'];
+    final l$title = json['title'];
+    final l$duration = json['duration'];
+    final l$progress = json['progress'];
+    final l$image = json['image'];
+    final l$publishDate = json['publishDate'];
+    final l$number = json['number'];
+    final l$season = json['season'];
+    final l$contributors = json['contributors'];
+    return Fragment$Section$$CalendarEntriesSection$groups$episodes(
+      id: (l$id as String),
+      locked: (l$locked as bool),
+      overrideUrl: (l$overrideUrl as String?),
+      $__typename: (l$$__typename as String),
+      title: (l$title as String),
+      duration: (l$duration as int),
+      progress: (l$progress as int?),
+      image: (l$image as String?),
+      publishDate: (l$publishDate as String),
+      number: (l$number as int?),
+      season: l$season == null
+          ? null
+          : Fragment$Section$$CalendarEntriesSection$groups$episodes$season.fromJson(
+              (l$season as Map<String, dynamic>),
+            ),
+      contributors: (l$contributors as List<dynamic>)
+          .map(
+            (e) =>
+                Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+    );
+  }
+
+  final String id;
+
+  final bool locked;
+
+  final String? overrideUrl;
+
+  final String $__typename;
+
+  final String title;
+
+  final int duration;
+
+  final int? progress;
+
+  final String? image;
+
+  final String publishDate;
+
+  final int? number;
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$season? season;
+
+  final List<
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+  >
+  contributors;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$locked = locked;
+    _resultData['locked'] = l$locked;
+    final l$overrideUrl = overrideUrl;
+    _resultData['overrideUrl'] = l$overrideUrl;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$duration = duration;
+    _resultData['duration'] = l$duration;
+    final l$progress = progress;
+    _resultData['progress'] = l$progress;
+    final l$image = image;
+    _resultData['image'] = l$image;
+    final l$publishDate = publishDate;
+    _resultData['publishDate'] = l$publishDate;
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$season = season;
+    _resultData['season'] = l$season?.toJson();
+    final l$contributors = contributors;
+    _resultData['contributors'] = l$contributors
+        .map((e) => e.toJson())
+        .toList();
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$locked = locked;
+    final l$overrideUrl = overrideUrl;
+    final l$$__typename = $__typename;
+    final l$title = title;
+    final l$duration = duration;
+    final l$progress = progress;
+    final l$image = image;
+    final l$publishDate = publishDate;
+    final l$number = number;
+    final l$season = season;
+    final l$contributors = contributors;
+    return Object.hashAll([
+      l$id,
+      l$locked,
+      l$overrideUrl,
+      l$$__typename,
+      l$title,
+      l$duration,
+      l$progress,
+      l$image,
+      l$publishDate,
+      l$number,
+      l$season,
+      Object.hashAll(l$contributors.map((v) => v)),
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$Section$$CalendarEntriesSection$groups$episodes ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$locked = locked;
+    final lOther$locked = other.locked;
+    if (l$locked != lOther$locked) {
+      return false;
+    }
+    final l$overrideUrl = overrideUrl;
+    final lOther$overrideUrl = other.overrideUrl;
+    if (l$overrideUrl != lOther$overrideUrl) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$duration = duration;
+    final lOther$duration = other.duration;
+    if (l$duration != lOther$duration) {
+      return false;
+    }
+    final l$progress = progress;
+    final lOther$progress = other.progress;
+    if (l$progress != lOther$progress) {
+      return false;
+    }
+    final l$image = image;
+    final lOther$image = other.image;
+    if (l$image != lOther$image) {
+      return false;
+    }
+    final l$publishDate = publishDate;
+    final lOther$publishDate = other.publishDate;
+    if (l$publishDate != lOther$publishDate) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$season = season;
+    final lOther$season = other.season;
+    if (l$season != lOther$season) {
+      return false;
+    }
+    final l$contributors = contributors;
+    final lOther$contributors = other.contributors;
+    if (l$contributors.length != lOther$contributors.length) {
+      return false;
+    }
+    for (int i = 0; i < l$contributors.length; i++) {
+      final l$contributors$entry = l$contributors[i];
+      final lOther$contributors$entry = lOther$contributors[i];
+      if (l$contributors$entry != lOther$contributors$entry) {
+        return false;
+      }
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$episodes
+    on Fragment$Section$$CalendarEntriesSection$groups$episodes {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+    Fragment$Section$$CalendarEntriesSection$groups$episodes
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes instance,
+    TRes Function(Fragment$Section$$CalendarEntriesSection$groups$episodes)
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes;
+
+  TRes call({
+    String? id,
+    bool? locked,
+    String? overrideUrl,
+    String? $__typename,
+    String? title,
+    int? duration,
+    int? progress,
+    String? image,
+    String? publishDate,
+    int? number,
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season? season,
+    List<Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors>?
+    contributors,
+  });
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<TRes>
+  get season;
+  TRes contributors(
+    Iterable<
+      Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+    >
+    Function(
+      Iterable<
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+          Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+        >
+      >,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes _instance;
+
+  final TRes Function(Fragment$Section$$CalendarEntriesSection$groups$episodes)
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? locked = _undefined,
+    Object? overrideUrl = _undefined,
+    Object? $__typename = _undefined,
+    Object? title = _undefined,
+    Object? duration = _undefined,
+    Object? progress = _undefined,
+    Object? image = _undefined,
+    Object? publishDate = _undefined,
+    Object? number = _undefined,
+    Object? season = _undefined,
+    Object? contributors = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      locked: locked == _undefined || locked == null
+          ? _instance.locked
+          : (locked as bool),
+      overrideUrl: overrideUrl == _undefined
+          ? _instance.overrideUrl
+          : (overrideUrl as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      duration: duration == _undefined || duration == null
+          ? _instance.duration
+          : (duration as int),
+      progress: progress == _undefined
+          ? _instance.progress
+          : (progress as int?),
+      image: image == _undefined ? _instance.image : (image as String?),
+      publishDate: publishDate == _undefined || publishDate == null
+          ? _instance.publishDate
+          : (publishDate as String),
+      number: number == _undefined ? _instance.number : (number as int?),
+      season: season == _undefined
+          ? _instance.season
+          : (season
+                as Fragment$Section$$CalendarEntriesSection$groups$episodes$season?),
+      contributors: contributors == _undefined || contributors == null
+          ? _instance.contributors
+          : (contributors
+                as List<
+                  Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+                >),
+    ),
+  );
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<TRes>
+  get season {
+    final local$season = _instance.season;
+    return local$season == null
+        ? CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season.stub(
+            _then(_instance),
+          )
+        : CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+            local$season,
+            (e) => call(season: e),
+          );
+  }
+
+  TRes contributors(
+    Iterable<
+      Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+    >
+    Function(
+      Iterable<
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+          Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    contributors: _fn(
+      _instance.contributors.map(
+        (e) =>
+            CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+              e,
+              (i) => i,
+            ),
+      ),
+    ).toList(),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    String? id,
+    bool? locked,
+    String? overrideUrl,
+    String? $__typename,
+    String? title,
+    int? duration,
+    int? progress,
+    String? image,
+    String? publishDate,
+    int? number,
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season? season,
+    List<Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors>?
+    contributors,
+  }) => _res;
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<TRes>
+  get season =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season.stub(
+        _res,
+      );
+
+  contributors(_fn) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$episodes$season
+    implements Fragment$EpisodeThumbnail$season {
+  Fragment$Section$$CalendarEntriesSection$groups$episodes$season({
+    required this.number,
+    required this.$show,
+    this.$__typename = 'Season',
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$episodes$season.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$number = json['number'];
+    final l$$show = json['show'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+      number: (l$number as int),
+      $show:
+          Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show.fromJson(
+            (l$$show as Map<String, dynamic>),
+          ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int number;
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show
+  $show;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$number = number;
+    _resultData['number'] = l$number;
+    final l$$show = $show;
+    _resultData['show'] = l$$show.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$number = number;
+    final l$$show = $show;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$number, l$$show, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$episodes$season ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$number = number;
+    final lOther$number = other.number;
+    if (l$number != lOther$number) {
+      return false;
+    }
+    final l$$show = $show;
+    final lOther$$show = other.$show;
+    if (l$$show != lOther$$show) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$episodes$season
+    on Fragment$Section$$CalendarEntriesSection$groups$episodes$season {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$episodes$season,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season;
+
+  TRes call({
+    int? number,
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show? $show,
+    String? $__typename,
+  });
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show;
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$season
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? number = _undefined,
+    Object? $show = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+      number: number == _undefined || number == null
+          ? _instance.number
+          : (number as int),
+      $show: $show == _undefined || $show == null
+          ? _instance.$show
+          : ($show
+                as Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show {
+    final local$$show = _instance.$show;
+    return CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+      local$$show,
+      (e) => call($show: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    int? number,
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show? $show,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+    TRes
+  >
+  get $show =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show.stub(
+        _res,
+      );
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show
+    implements Fragment$EpisodeThumbnail$season$show {
+  Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show({
+    required this.title,
+    this.$__typename = 'Show',
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$title = json['title'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+      title: (l$title as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String title;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$title = title;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$title, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show
+    on Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show;
+
+  TRes call({String? title, String? $__typename});
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? title = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+          title: title == _undefined || title == null
+              ? _instance.title
+              : (title as String),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$season$show(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? title, String? $__typename}) => _res;
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+    implements Fragment$EpisodeVoices$contributors {
+  Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors({
+    required this.person,
+    required this.contributionTypes,
+    this.$__typename = 'Contributor',
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$person = json['person'];
+    final l$contributionTypes = json['contributionTypes'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+      person:
+          Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person.fromJson(
+            (l$person as Map<String, dynamic>),
+          ),
+      contributionTypes: (l$contributionTypes as List<dynamic>)
+          .map((e) => fromJson$Enum$ContributionTypeCode((e as String)))
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person
+  person;
+
+  final List<Enum$ContributionTypeCode> contributionTypes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$person = person;
+    _resultData['person'] = l$person.toJson();
+    final l$contributionTypes = contributionTypes;
+    _resultData['contributionTypes'] = l$contributionTypes
+        .map((e) => toJson$Enum$ContributionTypeCode(e))
+        .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$person = person;
+    final l$contributionTypes = contributionTypes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$person,
+      Object.hashAll(l$contributionTypes.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$person = person;
+    final lOther$person = other.person;
+    if (l$person != lOther$person) {
+      return false;
+    }
+    final l$contributionTypes = contributionTypes;
+    final lOther$contributionTypes = other.contributionTypes;
+    if (l$contributionTypes.length != lOther$contributionTypes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$contributionTypes.length; i++) {
+      final l$contributionTypes$entry = l$contributionTypes[i];
+      final lOther$contributionTypes$entry = lOther$contributionTypes[i];
+      if (l$contributionTypes$entry != lOther$contributionTypes$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+    on Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors;
+
+  TRes call({
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person?
+    person,
+    List<Enum$ContributionTypeCode>? contributionTypes,
+    String? $__typename,
+  });
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person;
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? person = _undefined,
+    Object? contributionTypes = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+      person: person == _undefined || person == null
+          ? _instance.person
+          : (person
+                as Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person),
+      contributionTypes:
+          contributionTypes == _undefined || contributionTypes == null
+          ? _instance.contributionTypes
+          : (contributionTypes as List<Enum$ContributionTypeCode>),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person {
+    final local$person = _instance.person;
+    return CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+      local$person,
+      (e) => call(person: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person?
+    person,
+    List<Enum$ContributionTypeCode>? contributionTypes,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+    TRes
+  >
+  get person =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person.stub(
+        _res,
+      );
+}
+
+class Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person
+    implements Fragment$EpisodeVoices$contributors$person {
+  Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person({
+    required this.name,
+    this.$__typename = 'Person',
+  });
+
+  factory Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$name = json['name'];
+    final l$$__typename = json['__typename'];
+    return Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+      name: (l$name as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String name;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$name = name;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$name, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person
+    on Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person {
+  CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person
+  >
+  get copyWith =>
+      CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+  TRes
+> {
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person
+    instance,
+    TRes Function(
+      Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person,
+    )
+    then,
+  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person;
+
+  factory CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person;
+
+  TRes call({String? name, String? $__typename});
+}
+
+class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person
+  _instance;
+
+  final TRes Function(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? name = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+  TRes
+>
+    implements
+        CopyWith$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection$groups$episodes$contributors$person(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({String? name, String? $__typename}) => _res;
+}
+
 class Fragment$Section$$ShowListSection implements Fragment$Section {
   Fragment$Section$$ShowListSection({
     required this.groups,
@@ -68516,160 +71356,6 @@ class _CopyWithImpl$Fragment$Section$$ActionsSection<TRes>
 class _CopyWithStubImpl$Fragment$Section$$ActionsSection<TRes>
     implements CopyWith$Fragment$Section$$ActionsSection<TRes> {
   _CopyWithStubImpl$Fragment$Section$$ActionsSection(this._res);
-
-  TRes _res;
-
-  call({String? id, String? title, String? description, String? $__typename}) =>
-      _res;
-}
-
-class Fragment$Section$$CalendarEntriesSection implements Fragment$Section {
-  Fragment$Section$$CalendarEntriesSection({
-    required this.id,
-    this.title,
-    this.description,
-    this.$__typename = 'CalendarEntriesSection',
-  });
-
-  factory Fragment$Section$$CalendarEntriesSection.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    final l$id = json['id'];
-    final l$title = json['title'];
-    final l$description = json['description'];
-    final l$$__typename = json['__typename'];
-    return Fragment$Section$$CalendarEntriesSection(
-      id: (l$id as String),
-      title: (l$title as String?),
-      description: (l$description as String?),
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final String id;
-
-  final String? title;
-
-  final String? description;
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$id = id;
-    _resultData['id'] = l$id;
-    final l$title = title;
-    _resultData['title'] = l$title;
-    final l$description = description;
-    _resultData['description'] = l$description;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$id = id;
-    final l$title = title;
-    final l$description = description;
-    final l$$__typename = $__typename;
-    return Object.hashAll([l$id, l$title, l$description, l$$__typename]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other is! Fragment$Section$$CalendarEntriesSection ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$id = id;
-    final lOther$id = other.id;
-    if (l$id != lOther$id) {
-      return false;
-    }
-    final l$title = title;
-    final lOther$title = other.title;
-    if (l$title != lOther$title) {
-      return false;
-    }
-    final l$description = description;
-    final lOther$description = other.description;
-    if (l$description != lOther$description) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Fragment$Section$$CalendarEntriesSection
-    on Fragment$Section$$CalendarEntriesSection {
-  CopyWith$Fragment$Section$$CalendarEntriesSection<
-    Fragment$Section$$CalendarEntriesSection
-  >
-  get copyWith =>
-      CopyWith$Fragment$Section$$CalendarEntriesSection(this, (i) => i);
-}
-
-abstract class CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
-  factory CopyWith$Fragment$Section$$CalendarEntriesSection(
-    Fragment$Section$$CalendarEntriesSection instance,
-    TRes Function(Fragment$Section$$CalendarEntriesSection) then,
-  ) = _CopyWithImpl$Fragment$Section$$CalendarEntriesSection;
-
-  factory CopyWith$Fragment$Section$$CalendarEntriesSection.stub(TRes res) =
-      _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection;
-
-  TRes call({
-    String? id,
-    String? title,
-    String? description,
-    String? $__typename,
-  });
-}
-
-class _CopyWithImpl$Fragment$Section$$CalendarEntriesSection<TRes>
-    implements CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
-  _CopyWithImpl$Fragment$Section$$CalendarEntriesSection(
-    this._instance,
-    this._then,
-  );
-
-  final Fragment$Section$$CalendarEntriesSection _instance;
-
-  final TRes Function(Fragment$Section$$CalendarEntriesSection) _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({
-    Object? id = _undefined,
-    Object? title = _undefined,
-    Object? description = _undefined,
-    Object? $__typename = _undefined,
-  }) => _then(
-    Fragment$Section$$CalendarEntriesSection(
-      id: id == _undefined || id == null ? _instance.id : (id as String),
-      title: title == _undefined ? _instance.title : (title as String?),
-      description: description == _undefined
-          ? _instance.description
-          : (description as String?),
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
-    ),
-  );
-}
-
-class _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection<TRes>
-    implements CopyWith$Fragment$Section$$CalendarEntriesSection<TRes> {
-  _CopyWithStubImpl$Fragment$Section$$CalendarEntriesSection(this._res);
 
   TRes _res;
 
